@@ -56,4 +56,10 @@ export HTTPS_PROXY=squid1.rcac.purdue.edu:3128
 export HTTP_PROXY=squid1.rcac.purdue.edu:3128
 export NO_PROXY=localhost,127.0.0.1,::1,.rcac.purdue.edu   # loopback must bypass squid: PyCharm Markdown preview, debugger, Jupyter, TensorBoard
 export no_proxy=$NO_PROXY                                   # curl/git read lowercase; Chromium/Java uppercase
+# mbirtorch puts its torch.compile and Triton caches under ~/.mbirtorch unless these two
+# variables are set.  The caches grow with every new torch or Triton build, and home has a
+# 25 GB quota that fails silently, so they go to scratch instead.  The scratch purge may delete
+# a cache that goes unused for 60 days, which only costs a recompile.
+export TORCHINDUCTOR_CACHE_DIR="${SCRATCH:-/scratch/gautschi/$USER}/.mbirtorch_cache/torch"
+export TRITON_CACHE_DIR="${SCRATCH:-/scratch/gautschi/$USER}/.mbirtorch_cache/triton"
 # module use /depot/bouman/apps/modules
