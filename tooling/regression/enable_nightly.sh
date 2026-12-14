@@ -32,7 +32,7 @@ if [ "$(uname -s)" != "Darwin" ]; then
   echo "Installed scrontab mbirtorch nightly:"
   echo "  schedule: $POLL_SCHEDULE   account: $SLURM_ACCOUNT   $SLURM_PARTITION/$SLURM_QOS   ${SLURM_GPUS_PER_NODE} GPU   t=$SLURM_WALLTIME"
   echo "  wrapper:  $WRAPPER"
-  echo "  logs:     $LOGDIR/nightly-<jobid>.log"
+  echo "  logs:     $LOGDIR/nightly-<date>-<time>.log   (kept ${LOG_KEEP_DAYS:-7} days)"
   echo "  inspect:  scrontab -l   |   squeue --me"
   echo "  (ENABLED=$ENABLED in regression.env is the in-wrapper kill-switch; this controls the schedule.)"
   exit 0
