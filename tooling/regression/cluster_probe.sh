@@ -97,7 +97,7 @@ count_fact() { local k="$1"; shift; local v; v="$(fcount "$@")"; [ "$v" = UNKNOW
 # (a hint that depends on a run-time value is set where that value is known)
 HINT[nightly.held]="Slurm holds the nightly's scron job, so it will never start by itself; scontrol cannot touch scron jobs — re-run enable_nightly.sh to replace it"
 HINT[nightly.log_age_h]="no nightly run has started since that log; see its queue entry under info (a held job needs enable_nightly.sh re-run; Priority means it is waiting for a whole node)"
-HINT[nightly.log_complete]="the newest nightly log does not end in a done / REGRESSION / FATAL line: the run died or was cut off — read the tail of the log"
+HINT[nightly.lock_stale]="the run that took the nightly's lock was killed before it finished; the next nightly takes the lock over — read that run's log (named under info) for where it stopped"
 HINT[nightly.unpushed]="the nightly's metrics clone holds commits GitHub does not: its push failed (token? proxy?) — git -C $WORK_DIR/metrics push"
 HINT[scrontab.disabled]="Slurm commented a scron entry out (#DISABLED:) after a cancel or a failed submit — re-run the matching enable script"
 HINT[scrontab.nightly]="the mbirtorch-nightly block is missing from the scrontab — run enable_nightly.sh"
@@ -310,11 +310,24 @@ else
   fact nightly.job "UNKNOWN:squeue failed"; unknown nightly.held "squeue failed"
 fi
 check_eq nightly.held 0
+# The lock of a killed run.  The nightly takes a stale lock over, so one found here means that the
+# newest run was killed, or that no nightly has started since.
+LOCK="$WORK_DIR/.lock.d"
+# shellcheck disable=SC1091
+if source "$HERE/lib_lock.sh" 2>/dev/null; then
+  fact nightly.lock "$(lock_state "$LOCK")"
+  fact nightly.lock_log "$(lock_field "$LOCK" log)"
+  case "${F[nightly.lock]}" in stale:*) fact nightly.lock_stale 1;; *) fact nightly.lock_stale 0;; esac
+else
+  fact nightly.lock "UNKNOWN:no lib_lock.sh"; unknown nightly.lock_stale "no $HERE/lib_lock.sh"
+fi
+check_eq nightly.lock_stale 0
 nlog="$(ls -t "$WORK_DIR"/nightly-*.log 2>/dev/null | head -1 || true)"
 if [ -n "$nlog" ] && [ -f "$nlog" ]; then
   fact nightly.log_age_h "$(( ( $(date +%s) - $(stat -c %Y "$nlog") ) / 3600 ))"
   last="$(tail -1 "$nlog" | cut -c1-140)"
   fact nightly.last_line "$last"
+  HINT[nightly.log_complete]="$nlog does not end in a line that a finished run writes (done, REGRESSION, FATAL) — its last line is: $last"
   printf '%s' "$last" | grep -qE 'done\.|done — |REGRESSION DETECTED|FATAL|ENABLED=0' && fact nightly.log_complete 1 || fact nightly.log_complete 0
 else
   unknown nightly.log_age_h "no $WORK_DIR/nightly-*.log"; unknown nightly.log_complete "no nightly log"
@@ -449,6 +462,7 @@ add "  quotas: home ${F[home_used]:-?} (${F[home_pct]:-?}%)  scratch ${F[scratch
 burn="${F[burn_per_week]:-n/a}"; if is_num "$burn"; then burn="burning $burn per week"; else burn="burn rate $burn"; fi
 add "  $PROBE_CLUSTER GPU-hours: balance ${F[slist_balance]:-?}, $burn"
 add "  nightly: queue entry \"${F[nightly.job]:-?}\"; newest log ${F[nightly.log_age_h]:-?} h old, last line: ${F[nightly.last_line]:-?}"
+add "  nightly lock: ${F[nightly.lock]:-?}${F[nightly.lock_log]:+; its log: ${F[nightly.lock_log]}}"
 ect=""; for e in $PROBE_ENVS; do ect="${ect:+$ect, }$e ${F[env.$e.check_s]:-?} s"; done
 add "  env check times (limit $PROBE_ENV_TIMEOUT s): $ect"
 add "  preamble compared with: ${F[preamble.ref]:-?}"

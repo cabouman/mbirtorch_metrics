@@ -26,6 +26,7 @@ import sys
 import time
 import threading
 import resource
+import signal
 import tempfile
 import traceback
 import subprocess
@@ -87,6 +88,41 @@ def installed_packages():
 
 
 # ── Subprocess orchestration (worker isolation) ───────────────────────────────
+class WorkerTimeout(RuntimeError):
+    """A worker ran past REG_WORKER_TIMEOUT_MIN and was killed."""
+
+
+def _kill_worker(proc):
+    """Kill a worker and everything it started, and reap it if it will die."""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    try:
+        proc.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        print(f"  worker {proc.pid} did not die on SIGKILL (blocked in the kernel)", flush=True)
+
+
+def _wait_for_worker(proc, limit_s):
+    """Wait for a worker, for at most limit_s seconds (None: no limit); return its exit status.
+
+    A worker that passes the limit is first sent SIGUSR1, on which it prints the Python stack of
+    every thread, so the log shows where it stalled.
+    """
+    try:
+        return proc.wait(timeout=limit_s)
+    except subprocess.TimeoutExpired:
+        print(f"  worker {proc.pid} passed its {limit_s / 60:g} minute limit; its stacks follow", flush=True)
+        proc.send_signal(signal.SIGUSR1)
+        time.sleep(5)
+        raise WorkerTimeout(f"no result after {limit_s / 60:g} minutes") from None
+    finally:
+        # Also reached on Ctrl-C, which the worker does not see in its own session.
+        if proc.poll() is None:
+            _kill_worker(proc)
+
+
 def run_worker(script_path, worker_args, extra_env=None):
     """Run an op driver in --worker mode as an isolated subprocess.
 
@@ -109,6 +145,10 @@ def run_worker(script_path, worker_args, extra_env=None):
     Returns:
         (result, returncode): result is the parsed YAML (or None if the worker
         wrote nothing parseable); returncode is the subprocess exit status.
+
+    Raises:
+        WorkerTimeout: the worker ran longer than REG_WORKER_TIMEOUT_MIN minutes.  The nightly
+            sets this variable.  When it is unset or empty there is no limit.
     """
     # Flush any pending orchestrator output first so the worker's live stdout
     # interleaves in the right order even when stdout is a pipe (PyCharm console).
@@ -119,9 +159,12 @@ def run_worker(script_path, worker_args, extra_env=None):
     if extra_env:
         env.update(extra_env)
     cmd = [sys.executable, script_path, *worker_args, "--out-file", out_path]
-    proc = subprocess.run(cmd, env=env)
+    limit_min = float(os.environ.get("REG_WORKER_TIMEOUT_MIN") or 0)
     result = None
     try:
+        # Its own session, so that a kill also reaches any process the worker started.
+        proc = subprocess.Popen(cmd, env=env, start_new_session=True)
+        returncode = _wait_for_worker(proc, 60 * limit_min if limit_min > 0 else None)
         with open(out_path) as f:
             result = _yaml.load(f)   # None for an empty/never-written file
     except (FileNotFoundError, YAMLError, ValueError):
@@ -129,7 +172,7 @@ def run_worker(script_path, worker_args, extra_env=None):
     finally:
         if os.path.exists(out_path):
             os.remove(out_path)
-    return result, proc.returncode
+    return result, returncode
 
 
 def write_worker_result(out_file, data):

@@ -49,10 +49,12 @@ Env vars (set by tooling/regression/run_regression.sh):
 import argparse
 import dataclasses
 import datetime
+import faulthandler
 import gc
 import os
 import platform as _platform
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -839,6 +841,8 @@ def run_worker(argv):
     p.add_argument("--device-counts", type=int, nargs="+", default=None)
     p.add_argument("--out-file", required=True)
     a = p.parse_args(argv)
+    # The orchestrator sends SIGUSR1 to a worker that has passed its time limit.
+    faulthandler.register(signal.SIGUSR1, all_threads=True)
     assert_platform(a.platform)
     if a.mode == "setup":
         sc.write_worker_result(a.out_file, probe_environment(a.platform))
@@ -1417,7 +1421,10 @@ def run(config, platform_key):
                 args = ["--worker", "--mode", "measure", "--config", cfg_path,
                         "--platform", platform_key, "--geometry", geometry, "--op", op,
                         "--size", label, "--device-counts", *[str(n) for n in gdc]]
-                res, _rc = sc.run_worker(script, args, extra_env=cell_env)
+                try:
+                    res, _rc = sc.run_worker(script, args, extra_env=cell_env)
+                except sc.WorkerTimeout as e:
+                    raise sc.WorkerTimeout(f"{geometry} | {op} | {label} @ n={gdc}: {e}") from None
                 if not res:
                     print(f"  (no result for {geometry}/{op}/{label})")
                     continue
@@ -1582,7 +1589,13 @@ def main():
         config.geom_sizes = {}
         config.device_counts = [1]
 
-    result = run(config, platform_key)
+    # A stalled worker ends the run.  Going on would file a record with a cell missing and mark the
+    # commit as measured, and whatever stalled this worker could stall each of the rest in turn.
+    try:
+        result = run(config, platform_key)
+    except sc.WorkerTimeout as e:
+        print(f"  ERROR: MEASUREMENT TIMED OUT: {e}; aborting.")
+        raise SystemExit(2)
     if result is None:
         raise SystemExit(2)
     # The nightly wrapper owns the test step (live output, crash detection, alert mail), so it

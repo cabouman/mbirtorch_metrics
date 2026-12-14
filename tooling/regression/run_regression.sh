@@ -10,8 +10,9 @@
 #   engine (performance_tracking.py — gate + records + dashboard files), record results + the
 #   measured SHA into the metrics clone, and push (non-fatal).
 #
-# Config: regression.env.  Exits non-zero ONLY on a hard-gate regression, so the slurm mail from
-# the mbirtorch-nightly job is a real alert; setup and transport hiccups are WARNs.
+# Config: regression.env.  Exit 1 is a hard-gate regression.  Exit 2 means the night could not
+# measure: a live run holds the lock, or the setup failed.  Either makes slurm mail a failure from the
+# mbirtorch-nightly job; smaller setup and transport hiccups are WARNs.
 #
 # Trial knobs (production leaves all of them unset):
 #   REG_SMOKE=1     a toy one-cell sweep into a temp directory, for plumbing checks
@@ -37,7 +38,23 @@ fi
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 source "$HERE/regression.env"
+source "$HERE/lib_lock.sh"
 log() { echo "[$(date '+%F %T')] $*"; }
+LOCK="$WORK_DIR/.lock.d"
+
+# An unattended cluster run writes its own dated log.  scron reuses one job id, so Slurm's
+# nightly-<jobid>.log is overwritten every night, which is how the output of the run that stalled on
+# 2026-12-08 was lost.  Slurm's file keeps only the line below, plus any error from before this point.
+if [ -z "${REG_FRESH:-}" ] && [ -n "${SLURM_JOB_ID:-}" ] && [ ! -t 0 ] && [ ! -t 1 ]; then
+  mkdir -p "$WORK_DIR"
+  REG_LOG="$WORK_DIR/nightly-$(date '+%Y%m%d-%H%M%S').log"
+  if : >>"$REG_LOG"; then
+    log "this run's log: $REG_LOG"
+    export REG_LOG
+    exec >>"$REG_LOG" 2>&1
+    log "job $SLURM_JOB_ID on $(hostname -s)"
+  else unset REG_LOG; fi
+fi
 
 [ "${ENABLED:-0}" = "1" ] || { log "ENABLED=0 — nothing to do."; exit 0; }
 
@@ -52,12 +69,15 @@ fi
 # ── Phase 1: bootstrap — lock, update/clone the persistent metrics clone, re-exec ─────────────
 if [ -z "${REG_FRESH:-}" ]; then
   mkdir -p "$WORK_DIR"
-  # Portable single-instance lock (macOS has no flock): mkdir is atomic everywhere.  This lock is
-  # $WORK_DIR-scoped, so it serialises runs of THIS nightly against each other.  Another
-  # nightly on the same machine holds its lock in its own WORK_DIR.
-  if ! mkdir "$WORK_DIR/.lock.d" 2>/dev/null; then
-    log "another run holds the lock ($WORK_DIR/.lock.d) — exiting."; exit 0
-  fi
+  # Single-instance lock (lib_lock.sh).  It is $WORK_DIR-scoped, so it serialises runs of THIS
+  # nightly against each other.  Another nightly on the same machine holds its lock in its own
+  # WORK_DIR.  A lock left by a killed run is taken over.  A live one stops this run with exit 2,
+  # so that Slurm mails a failure: a night that measured nothing must not look like a success.
+  lock_acquire "$LOCK" || exit 2
+  # Delete logs older than LOG_KEEP_DAYS: the dated nightly logs, and the probe, install and
+  # engine logs beside them.  launchd's two files are excluded: they are open for this run.
+  find "$WORK_DIR" -maxdepth 1 -type f -name '*.log' ! -name 'launchd.*' -mtime "+$((${LOG_KEEP_DAYS:-7} - 1))" -print -delete 2>/dev/null \
+    | while IFS= read -r f; do log "deleted old log $(basename "$f")"; done
   MC="$WORK_DIR/metrics"
   # Clone into a new directory, and replace $MC only after that clone succeeds.  A failed clone
   # then leaves the existing clone in place.  The weekly cluster probe runs from $MC, so deleting
@@ -70,11 +90,11 @@ if [ -z "${REG_FRESH:-}" ]; then
     if ! git clone --quiet "$METRICS_URL" "$new"; then
       rm -rf "$new"
       log "FATAL: clone metrics failed; the existing clone at $MC is unchanged."
-      rmdir "$WORK_DIR/.lock.d" 2>/dev/null; exit 2
+      lock_release "$LOCK"; exit 2
     fi
     if ! { rm -rf "$MC" && mv "$new" "$MC"; }; then
       log "FATAL: could not move the new clone $new to $MC."
-      rmdir "$WORK_DIR/.lock.d" 2>/dev/null; exit 2
+      lock_release "$LOCK"; exit 2
     fi
   }
   # A clone of a DIFFERENT repository must never be reused.  This directory was the mbirtorch
@@ -103,7 +123,9 @@ if [ -z "${REG_FRESH:-}" ]; then
 fi
 
 # ── Phase 2: work — running from the persistent metrics clone ─────────────────────────────────
-trap 'rm -rf "$WORK_DIR/.lock.d"' EXIT
+trap 'lock_release "$LOCK"' EXIT
+# Phase 1 comes from a checkout that nothing updates, so an older one may have left no owner record.
+[ -f "$LOCK/owner" ] || lock_record "$LOCK"
 METRICS_REPO="$(cd "$HERE/../.." && pwd)"        # = $WORK_DIR/metrics
 HARNESS_DIR="$METRICS_REPO/tooling"
 
@@ -536,7 +558,8 @@ DATE="$(date '+%Y%m%d')"
 # Engine output that means the run left no usable record.  The setup marker names the setup
 # worker: a failed automatic-device-choice check prints "the auto-choice worker produced no
 # result", but that run still writes its record, so it is a gate failure (exit 1), not an abort.
-ENGINE_ABORT_RE="setup worker produced no result|CUDA error|CUDA_ERROR|PLATFORM MISMATCH|DEVICE PIN FAILED"
+ENGINE_ABORT_RE="MEASUREMENT TIMED OUT|setup worker produced no result|CUDA error|CUDA_ERROR|PLATFORM MISMATCH|DEVICE PIN FAILED"
+export REG_WORKER_TIMEOUT_MIN="${MEASUREMENT_TIMEOUT_MIN:-}"   # the engine's limit on each worker
 GATE_FAIL=0
 TEST_FAIL=0
 # Alert email: accumulate per-branch hard-gate items + test failures, sent ONCE at the end.  The
@@ -718,6 +741,10 @@ if [ "$FULL_REFRESH" = "1" ] && [ -n "$CANARY_TIP" ] && [ "${REG_SMOKE:-0}" != "
   log "dep-canary: full refresh — re-measuring $CANARY @ ${CANARY_TIP:0:8} with all deps upgraded (gen $FULL_GEN)."
   measure_commit "$CANARY" "$CANARY_TIP" "$RES/${CANARY//\//_}" "$FULL_GEN" "deps-step" full \
     || log "dep-canary: full refresh returned non-zero (gate or setup) — continuing."
+  if [ "$MC_ABORTED" = "1" ]; then
+    TEST_FAIL=1
+    { echo "### dep-canary full refresh: $CANARY @ ${CANARY_TIP:0:8} — ENGINE ABORTED (no record; see the full log)"; echo; } >>"$ALERT_BODY"
+  fi
   date +%s >"$STATE/last_full_refresh"
 fi
 
@@ -885,7 +912,7 @@ if [ "$GATE_FAIL" != "0" ] || [ "$TEST_FAIL" != "0" ] || [ -n "$LEDGER_ALERT" ];
       echo
       [ -n "$LEDGER_ALERT" ] && { echo "dep-canary: $LEDGER_ALERT"; echo; }
       cat "$ALERT_BODY"
-      [ -n "${SLURM_JOB_ID:-}" ] && echo "Full log: $WORK_DIR/nightly-${SLURM_JOB_ID}.log"
+      [ -n "${SLURM_JOB_ID:-}" ] && echo "Full log: ${REG_LOG:-$WORK_DIR/nightly-${SLURM_JOB_ID}.log}"
       echo "Records:  $RES/<branch>/  (record book records_${PLAT}.yaml)"
       echo
       echo "Note: a hard-gate regression AUTO-ADVANCES the baseline, so an alert fires ONCE per"

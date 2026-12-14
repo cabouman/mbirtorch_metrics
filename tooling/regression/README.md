@@ -20,7 +20,7 @@ action_scripts/          top-level entry points + run_configs.env (the run knobs
 tooling/scaling_tests/   the engine: performance_tracking.py, scaling_common.py,
                          regression_to_table.py, test_gate.py, and the two manual entry points
 tooling/regression/      this wrapper: run_regression.sh, regression.env, lib_env.sh,
-                         lib_mac_entry.sh, enable/disable/status_nightly.sh, recent_runs.py,
+                         lib_lock.sh, lib_mac_entry.sh, enable/disable/status_nightly.sh, recent_runs.py,
                          com.mbirtorch.regression.plist (macOS), nightly_regression.slurm +
                          cluster_preamble.sh.example (cluster), sbatch_submit.sh, README.md
 results/<plat>/<branch>/ regression_<plat>_<commit-time>_<sha8>.yaml (the time series), a sibling
@@ -36,19 +36,43 @@ never edits it.
 
 The wrapper has two phases and six steps.
 
-1. **Bootstrap.**  Source the node preamble for the cluster proxy and modules, update or clone the
-   persistent metrics clone at `$WORK_DIR/metrics`, and re-exec that copy.  Remote harness, config,
-   and engine changes are therefore always picked up.
+1. **Bootstrap.**  Source the node preamble for the cluster proxy and modules, take the lock, delete
+   old logs, update or clone the persistent metrics clone at `$WORK_DIR/metrics`, and re-exec that
+   copy.  Remote harness, config, and engine changes are therefore always picked up.  The bootstrap
+   itself runs from the checkout that the schedule points at, and nothing updates that one.  After
+   a change to the bootstrap or to `lib_lock.sh`, run `git pull` in the cluster checkout, and
+   re-run `enable_nightly.sh` on the Mac.
 2. Activate the dedicated conda env and install the harness dependencies.
 3. For each tracked branch, read its remote tip with `git ls-remote`, and skip it when the tip
    matches `state/`.
 4. For each changed branch, shallow-clone the tip, install it into the dedicated env, run its test
    suite, and run the engine.
 5. Commit and push `results/` and `state/`.  A push failure is not fatal; the next run retries it.
-6. Exit non-zero only on a hard-gate regression, so the SLURM mail is a real alert.
+6. Exit 1 on a hard-gate regression, and 2 when the night could not measure.  Either one makes
+   SLURM mail a failure.
 
 The published dashboard rebuilds separately.  A GitHub Action regenerates it from the pushed YAML
 and deploys it to Pages, so the nightly only needs to push data.
+
+## When a run stalls or is killed
+
+**The lock.**  One run at a time holds `$WORK_DIR/.lock.d`, and its `owner` file records the host,
+process, start time, Slurm job and log of that run (`lib_lock.sh`; checks in `test_lib_lock.sh`).  A
+run that finds the lock tests whether its owner is still running.  If the owner has ended, the new
+run logs a warning that names the old log, and takes the lock over.  If the owner is running, or
+cannot be checked, the new run exits with status 2.  An owner that cannot be checked counts as ended
+after 24 hours.
+
+**The measurement limit.**  Each measurement worker may take `MEASUREMENT_TIMEOUT_MIN` minutes
+(`run_configs.env`).  When one passes the limit, the engine prints its Python stacks to the log,
+kills it, and aborts.  The abort is mailed, no record is written, and the branch is measured again
+the next night.  The test suite has no such limit.
+
+**The logs.**  On the cluster each run writes its own `$WORK_DIR/nightly-<date>-<time>.log`.  Slurm's
+`nightly-<jobid>.log` holds only a line naming that file, because scron reuses the job id and
+overwrites it every night.  Each run deletes the `*.log` files in `$WORK_DIR` that are more than
+`LOG_KEEP_DAYS` old (`regression.env`).  On the Mac, launchd appends every run to
+`launchd.out.log` and `launchd.err.log`, which are never deleted.
 
 ## Three guards specific to this harness
 
@@ -159,7 +183,7 @@ usage, the `slist` balance and its weekly burn, the scrontab (no `#DISABLED:` en
 nightly still installed), the nightly's queue entry (not held: a scron job that Slurm requeued
 and held after a failed launch stays PENDING forever, passes the `#DISABLED:` scan, and cannot
 be released with `scontrol` — only re-registering the scrontab, i.e. re-running
-`enable_nightly.sh`, replaces it), the nightly's newest log (age, clean last line, nothing
+`enable_nightly.sh`, replaces it), the nightly's lock (not left by a killed run), the nightly's newest log (age, clean last line, nothing
 unpushed in its metrics clone), and the public web root (readable, nothing world-writable, no
 data or source files, no symlinks escaping it).
 
