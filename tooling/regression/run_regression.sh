@@ -190,17 +190,22 @@ fi
 # THE WATCHDOG LINE is this nightly's independent second opinion.  It re-runs the watch's own
 # checker (so detection is never reimplemented here), reads the repository's pull requests, and
 # prints THREE FACTS SEPARATELY — the divergence, the pull-request state, the verdict — because a
-# read that FAILED must never print as "no divergence".  Four verdicts:
+# read that FAILED must never print as "no divergence".  Items the checker holds back (a Python
+# version still waiting for a dependency's wheels, a torch rejection measured on older code, an
+# entry in mbirtorch's .github/dependency-deferrals.json) are not a divergence; they are listed on
+# the divergence line as "held".  Five verdicts:
 #   quiet    no divergence; nothing for the watch to propose.
 #   ok       a divergence, and its pull request is open or merged: the watch is working.
-#   ALARM    a divergence with no open or merged pull request.  Two shapes, named in the line:
-#            "(standing veto)"    = the pull request was closed unmerged — the maintainers' "no",
-#                                   which must be reported every night until it lands;
-#            "(no pull request)"  = the watch is broken, disabled, or has not yet reached the
-#                                   two-night confirmation it waits for before acting.
+#   declined a divergence whose pull request was closed unmerged: the maintainers' answer.  It is
+#            not an alarm.  To put an item off until a date, add it to the deferral file.
+#   waiting  a divergence with no pull request, first seen less than WATCHDOG_ALARM_NIGHTS nights
+#            ago: the watch confirms a divergence on two nights before it acts.
+#   ALARM    a divergence with no pull request for WATCHDOG_ALARM_NIGHTS nights or more: the
+#            watch is broken or disabled.
 #   UNKNOWN  the watchdog itself could not read something.  Distinct from every verdict above.
 #
-# Read-only and stateless.  It fetches nothing but the checker script; --remote then makes the
+# Read-only.  Its one piece of state is $WORK_DIR/watchdog_divergence, which records the branch
+# name and the date a divergence was first seen, outside the metrics clone.  It fetches nothing but the checker script; --remote then makes the
 # checker read the version file and pyproject straight from the public prerelease branch, so no
 # mbirtorch checkout is needed — and on an unchanged night there is none.  It passes no --state:
 # the two-night confirmation file is the Action's own business, and the watchdog reports what is
@@ -209,8 +214,9 @@ fi
 # preamble's HTTPS_PROXY, which curl and python's urllib each honour from the environment).
 #
 # FAILURE ISOLATION is absolute: every step is captured and no step is fatal, and every step that
-# touches the network is hard-bounded — 10 s to fetch the checker, 30 s to run it, 10 s for the
-# pull-request read, so 50 s is the worst case (measured at 40 s with the checker hung and the API
+# touches the network is hard-bounded — 10 s to fetch the checker, 90 s to run it (it reads PyPI
+# for each dependency when a Python version is due), 10 s for the
+# pull-request read, so 110 s is the worst case (measured at 40 s with a 30 s checker bound, the checker hung and the API
 # host blackholed).  Nothing here can change this script's exit status or delay the nightly.
 #
 # It runs on the CLUSTER ONLY.  PLAT is the wrapper's own platform signal: gautschi's nightly is
@@ -219,9 +225,14 @@ fi
 #
 # Placement: UNCONDITIONAL, above the no-change exit.  A watch that only reported on nights when
 # some branch happened to move would not be a watchdog.
+# The checker's run-time bound, and how many nights a divergence may wait for its pull request.
+# The watch confirms on two consecutive nights and runs after this nightly, so its pull request
+# exists by the third night.
+WATCHDOG_CHECKER_S=90
+WATCHDOG_ALARM_NIGHTS=2
 watchdog_line() {
   local tmp py ck url api slug sha out rc br detail torch_v raw code body cls tok
-  local ck_pid waited why f_div f_pr verdict
+  local ck_pid waited why f_div f_pr verdict held seen first nights
 
   # WATCHDOG_CHECKER_URL / WATCHDOG_PR_API override the two endpoints; they exist so this block
   # can be exercised against a fixture without touching GitHub, and production leaves both unset.
@@ -247,13 +258,13 @@ watchdog_line() {
     elif command -v shasum >/dev/null 2>&1;    then sha="$(shasum -a 256 "$ck" | cut -c1-12)"; fi
     # The checker's own network reads are urllib, not curl, so --max-time cannot reach them and
     # their 60 s-per-fetch timeout is well over this budget.  Bound it from outside instead: run
-    # it in the background and kill it at 30 s.  Deliberately NOT `timeout`, which macOS does not
+    # it in the background and kill it at WATCHDOG_CHECKER_S seconds.  Deliberately NOT `timeout`, which macOS does not
     # ship — a missing `timeout` would have removed the bound on exactly the host where a hang is
     # least expected and hardest to notice.  This poll needs nothing but bash, and it preserves
     # the checker's own exit status; 124 is kept as the killed-by-timeout code, as `timeout` uses.
     "$py" "$ck" --remote --json >"$tmp/checker.out" 2>&1 &
     ck_pid=$!; waited=0
-    while kill -0 "$ck_pid" 2>/dev/null && [ "$waited" -lt 30 ]; do sleep 1; waited=$((waited + 1)); done
+    while kill -0 "$ck_pid" 2>/dev/null && [ "$waited" -lt "$WATCHDOG_CHECKER_S" ]; do sleep 1; waited=$((waited + 1)); done
     if kill -0 "$ck_pid" 2>/dev/null; then
       kill -9 "$ck_pid" 2>/dev/null; wait "$ck_pid" 2>/dev/null; rc=124
     else
@@ -263,20 +274,21 @@ watchdog_line() {
     br="$(printf '%s\n' "$out" | sed -n 's/^dependency-watch: DIVERGENCE -> branch //p' | head -1)"
     torch_v="$(printf '%s\n' "$out" | sed -n 's/^dependency-watch: torch \([^ ]*\) supports.*$/\1/p' | head -1)"
     detail="$(printf '%s\n' "$out" | awk '/^dependency-watch:   /{sub(/^dependency-watch: +/,""); printf "%s%s", s, $0; s="; "}')"
+    held="$(printf '%s\n' "$out" | awk '/^dependency-watch: held: /{sub(/^dependency-watch: held: /,""); printf "%s%s", s, $0; s="; "}')"
     if [ "$rc" -ne 0 ]; then
       # 124 is the kill above; anything else is the checker's own failure (its "VERSION FILE NOT
       # READ" path exits 1 for exactly this reason).  Report the last line it managed to print.
-      if [ "$rc" = "124" ]; then why="timed out after 30 s"
+      if [ "$rc" = "124" ]; then why="timed out after $WATCHDOG_CHECKER_S s"
       else why="$(printf '%s\n' "$out" | grep -v '^$' | tail -1)"; fi
       f_div="UNKNOWN — the checker exited $rc (${why:-no output})"
     elif [ -n "$br" ]; then
-      f_div="DUE on branch $br (torch ${torch_v:-?}; $detail)"
+      f_div="DUE on branch $br (torch ${torch_v:-?}; $detail${held:+; held: $held})"
     elif printf '%s\n' "$out" | grep -q '^dependency-watch: verdict UNKNOWN'; then
       # The checker read the index and the matrix but not the torch ledger: the Python part is
       # checked, the torch floor and exclusions are not.  Not "no divergence".
       f_div="UNKNOWN — $(printf '%s\n' "$out" | sed -n 's/^dependency-watch: verdict UNKNOWN *//p' | head -1)"
     elif printf '%s\n' "$out" | grep -q '^dependency-watch: verdict none'; then
-      f_div="none (torch ${torch_v:-?}; the matrix and both floors match)"
+      f_div="none (torch ${torch_v:-?}; nothing to propose${held:+; held: $held})"
     else
       # The checker succeeded but said neither thing — its output shape changed under us.  This is
       # the case the three-facts rule exists for: it is NOT "no divergence".
@@ -359,14 +371,24 @@ PY
   # ── Fact 3: the verdict ────────────────────────────────────────────────────────────────────
   case "$f_div" in
     UNKNOWN*) verdict="UNKNOWN — the watchdog could not check tonight; the watch's health is unproven, which is NOT the same as healthy." ;;
-    none*)    case "$f_pr" in
+    none*)    rm -f "$WORK_DIR/watchdog_divergence" 2>/dev/null   # a later divergence starts its own count
+              case "$f_pr" in
                 UNKNOWN*) verdict="UNKNOWN — no divergence was found, but the pull-request read failed, so a suppressed one cannot be ruled out." ;;
                 *)        verdict="quiet — no divergence tonight, so the watch has nothing to propose." ;;
               esac ;;
     *)        case "$tok" in
                 open|merged) verdict="ok — a divergence, and its pull request is open or merged: the watch is working." ;;
-                closed)      verdict="ALARM (standing veto) — a divergence whose pull request was closed unmerged: the maintainers' standing \"no\".  Deleting the branch withdraws it." ;;
-                none)        verdict="ALARM (no pull request) — a divergence with no pull request at all: the watch is broken, disabled, or has not yet reached its two-night confirmation.  Check the dependency_watch workflow's runs in $slug." ;;
+                closed)      verdict="declined — the pull request for this divergence was closed unmerged.  To revisit it on a date, add it to .github/dependency-deferrals.json in $slug." ;;
+                none)        # How many nights this branch has been due, from the first night seen.
+                             seen="$WORK_DIR/watchdog_divergence"
+                             first="$(awk -v b="$br" '$1==b {print $2}' "$seen" 2>/dev/null)"
+                             [ -n "$first" ] || { first="$(date +%F)"; printf '%s %s\n' "$br" "$first" >"$seen" 2>/dev/null; }
+                             nights="$(( ( $(date +%s) - $(date -d "$first" +%s 2>/dev/null || date -j -f %F "$first" +%s 2>/dev/null || date +%s) ) / 86400 ))"
+                             if [ "$nights" -lt "$WATCHDOG_ALARM_NIGHTS" ]; then
+                               verdict="waiting — a divergence first seen $first, with no pull request yet: the watch acts after its two-night confirmation."
+                             else
+                               verdict="ALARM (no pull request) — a divergence due since $first with no pull request: the watch is broken or disabled.  Check the dependency_watch workflow's runs in $slug."
+                             fi ;;
                 *)           verdict="UNKNOWN — a divergence was found, but the pull-request read failed, so it is not known whether the watch acted." ;;
               esac ;;
   esac
@@ -492,6 +514,28 @@ if [ "$CANARY_ON" = "1" ] && [ -f "$HERE/check_torch_release.py" ]; then
       if [ "$(reg_installed_torch)" != "$RUNS_ON" ]; then   # hold the invariant
         if reg_pin_torch "$RUNS_ON" >>"$WORK_DIR/rebuild_torch.log" 2>&1; then log "dep-canary: env held at torch $RUNS_ON."
         else log "FATAL: env left on torch $(reg_installed_torch) and could not restore $RUNS_ON — refusing to measure."; exit 2; fi
+      fi
+    fi
+  fi
+  # A rejection holds only for the canary-branch commit it was measured on.  When the branch has
+  # moved and its new tip already has a record under the torch the env runs on, the rejected
+  # candidate becomes a candidate again, so tonight's verdict run measures it on the current code.
+  # A tip with no record yet waits one night: the loop below records it first, which gives the
+  # verdict run a baseline on the same code.  mbirtorch's dependency watch does not propose an
+  # exclusion from a rejection on an older commit.
+  if [ -n "$CANDIDATE" ] && [ "$(ledger_state "$LEDGER" "$CANDIDATE")" = "rejected" ] && [ "${REG_SMOKE:-0}" != "1" ]; then
+    _rej="$(ledger_latest_lines "$LEDGER" | awk -v v="$CANDIDATE" '$1==v' \
+            | grep -oE '_[0-9a-f]{8}_g[0-9]+\.yaml' | head -1 | cut -c2-9)"
+    _tip="$(git ls-remote "$MBIRTORCH_URL" "refs/heads/$CANARY" 2>/dev/null | awk '{print $1}')"
+    _measured="$(cat "$STATE/${CANARY//\//_}" 2>/dev/null || true)"
+    if [ -n "$_rej" ] && [ -n "$_tip" ] && [ "${_tip:0:8}" != "$_rej" ]; then
+      if [ "$_measured" = "$_tip" ]; then
+        if ledger_append "$LEDGER" "$CANDIDATE" candidate "remeasure: rejected on $CANARY $_rej, now at ${_tip:0:8} python=$ENV_PY"; then
+          LEDGER_DIRTY=1
+          log "dep-canary: torch $CANDIDATE was rejected on $CANARY @ $_rej; $CANARY is now at ${_tip:0:8}, so the canary measures it again tonight."
+        fi
+      else
+        log "dep-canary: torch $CANDIDATE was rejected on $CANARY @ $_rej; it is measured again once $CANARY @ ${_tip:0:8} has a record."
       fi
     fi
   fi
