@@ -540,7 +540,7 @@ if [ "$CANARY_ON" = "1" ] && [ -f "$HERE/check_torch_release.py" ]; then
     fi
   fi
   _st="$(ledger_state "$LEDGER" "$CANDIDATE")"
-  if [ -n "$CANDIDATE" ] && [ "$CANDIDATE" != "$RUNS_ON" && [ "$_st" != "validated" ] && [ "$_st" != "rejected" ]; then
+  if [ -n "$CANDIDATE" ] && [ "$CANDIDATE" != "$RUNS_ON" ] && [ "$_st" != "validated" ] && [ "$_st" != "rejected" ]; then
     if [ "$BUILD_STEP" = "1" ]; then log "dep-canary: torch $CANDIDATE waits until the build change is measured."
     else NEW_TORCH=1; fi
   fi
