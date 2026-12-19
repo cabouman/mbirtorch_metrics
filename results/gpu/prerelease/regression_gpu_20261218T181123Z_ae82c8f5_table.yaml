@@ -1,0 +1,287 @@
+run:
+  kind: regression
+  platform: gpu
+  branch: prerelease
+  commit: ae82c8f5
+  commit_date: '2026-12-18T13:11:23-05:00'
+  mbirtorch_version: mbirtorch 0.2.1
+  date: '20261219'
+  device: GPU (NVIDIA H100 80GB HBM3)
+  toolchain:
+    torch: 2.14.1+cu132
+    torch_cuda: '13.2'
+    python: 3.12.14
+    executable: /home/buzzard/.conda/envs/mbirtorch_regression/bin/python
+    loaded_modules: conda/2026.03:gcc/11.4.1:libiconv/1.17-2v5s4pp:zlib/1.2.11-bw5swtx:libxml2/2.10.3-7g6anly:cuda/12.6.1:openmpi/5.0.5:xalt/3.1.4:modtree/gpu
+    triton: 3.8.0
+  sharding_by_geom:
+    parallel: true
+    cone: true
+    translation: true
+    multiaxis_parallel: true
+    denoiser: true
+  device_counts:
+  - 1
+  - 2
+  - 4
+  gate:
+    result: fail
+    hard: 69
+    soft: 24
+GEOMETRY parallel:
+  OP direct_filter:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        3.1 ms       63.2 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       15.1 ms      699.0 MB   1.00x'
+      n=2: '        9.4 ms      363.0 MB   1.61x'
+      n=4: '        9.3 ms      195.0 MB   1.63x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       16.3 ms      708.1 MB   1.00x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      111.9 ms    7,884.0 MB   1.00x'
+      n=2: '       56.4 ms    3,980.0 MB   1.98x'
+      n=4: '       35.9 ms    2,025.0 MB   3.12x'
+  OP forward:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        3.1 ms      161.0 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       57.8 ms    1,212.0 MB   1.00x'
+      n=2: '       34.8 ms      691.3 MB   1.66x'
+      n=4: '       17.0 ms      474.9 MB   3.41x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       67.1 ms    1,429.2 MB   1.00x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    1,777.6 ms    9,737.4 MB   1.00x'
+      n=2: '      847.1 ms    4,815.2 MB   2.10x'
+      n=4: '      427.7 ms    3,096.9 MB   4.16x'
+  OP back:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        1.8 ms      109.5 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       28.7 ms      847.7 MB   1.00x'
+      n=2: '       18.4 ms      679.7 MB   1.56x'
+      n=4: '       17.2 ms      448.1 MB   1.67x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       33.8 ms      859.7 MB   1.00x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      756.8 ms    8,798.7 MB   1.00x     throttled'
+      n=2: '      416.5 ms    6,869.8 MB   1.82x     throttled'
+      n=4: '      285.8 ms    4,399.2 MB   2.65x     throttled'
+  OP vcd_nonconst:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      295.2 ms      234.9 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      825.3 ms    2,145.7 MB   1.00x'
+      n=2: '    1,045.7 ms    1,163.0 MB   0.79x'
+      n=4: '    2,042.9 ms      715.8 MB   0.40x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      905.1 ms    2,369.4 MB   1.00x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '   14,997.5 ms   21,769.9 MB   1.00x     throttled'
+      n=2: '    8,356.4 ms   11,467.9 MB   1.79x     throttled'
+      n=4: '    5,692.4 ms    6,456.7 MB   2.63x     throttled'
+GEOMETRY cone:
+  OP direct_filter:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        5.6 ms       64.1 MB   1.00x     HARD: fingerprint sum: reldiff 4.81e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 4.81e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 2.21e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       25.0 ms      702.3 MB   1.00x     HARD: fingerprint sum: reldiff 4.05e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 4.05e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.78e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '       16.8 ms      366.3 MB   1.49x     HARD: fingerprint sum: reldiff 4.05e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 4.05e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.78e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '       17.8 ms      198.3 MB   1.40x     HARD: fingerprint sum: reldiff 4.05e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 4.05e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.78e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       26.2 ms      711.2 MB   1.00x     HARD: fingerprint sum: reldiff 4.05e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 4.05e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.78e-05 > rtol 1e-0; soft: 4/12 fingerprint samples deviate (rtol 1e-05)'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      145.9 ms    7,895.1 MB   1.00x     HARD: fingerprint sum: reldiff 3.19e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.19e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.35e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '       84.8 ms    3,991.1 MB   1.72x     HARD: fingerprint sum: reldiff 3.19e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.19e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.35e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '       82.8 ms    2,036.2 MB   1.76x     HARD: fingerprint sum: reldiff 3.19e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.19e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.35e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+  OP forward:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        6.7 ms      157.9 MB   1.00x     HARD: fingerprint sum: reldiff 3.44e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.44e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.65e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      178.7 ms    1,268.3 MB   1.00x     HARD: fingerprint sum: reldiff 8.86e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 8.86e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.34e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '       89.5 ms      707.3 MB   2.00x     HARD: fingerprint sum: reldiff 8.86e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 8.86e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.34e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '       55.7 ms      490.9 MB   3.21x     HARD: fingerprint sum: reldiff 8.85e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 8.85e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.34e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      183.7 ms    1,279.4 MB   1.00x     HARD: fingerprint sum: reldiff 2.12e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 2.12e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.34e-05 > rtol 1e-0; soft: 5/12 fingerprint samples deviate (rtol 1e-05)'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    4,808.7 ms    8,791.1 MB   1.00x     HARD: fingerprint sum: reldiff 3.85e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.85e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.03e-05 > rtol 1e-0; soft: 5/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '    2,452.8 ms    4,831.2 MB   1.96x     HARD: fingerprint sum: reldiff 3.85e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.85e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.03e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '    1,304.2 ms    3,112.9 MB   3.69x     throttled; HARD: fingerprint sum: reldiff 3.85e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 3.85e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.03e-05 > rtol 1e-0; soft: 5/12 fingerprint samples deviate (rtol 1e-05)'
+  OP back:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        7.2 ms      170.4 MB   1.00x     HARD: fingerprint sum: reldiff 1.65e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.65e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.58e-05 > rtol 1e-0; soft: 8/12 fingerprint samples deviate (rtol 1e-05)'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      152.5 ms    1,184.3 MB   1.00x     HARD: fingerprint sum: reldiff 1.34e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.34e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.28e-05 > rtol 1e-0; soft: 4/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '       97.4 ms    1,016.3 MB   1.57x     HARD: fingerprint sum: reldiff 1.34e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.34e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.28e-05 > rtol 1e-0; soft: 4/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '       61.6 ms      716.5 MB   2.48x     HARD: fingerprint sum: reldiff 1.34e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.34e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.28e-05 > rtol 1e-0; soft: 4/12 fingerprint samples deviate (rtol 1e-05)'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      179.3 ms    1,198.0 MB   1.00x     HARD: fingerprint sum: reldiff 1.34e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.34e-05 > rtol 1e-05 ; HARD: fingerprint l2norm: reldiff 1.28e-05 > rtol 1e-0; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    4,532.1 ms    8,592.8 MB   1.00x     HARD: fingerprint sum: reldiff 1.02e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.02e-05 > rtol 1e-05 ; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=2: '    2,335.4 ms    6,663.9 MB   1.94x     HARD: fingerprint sum: reldiff 1.02e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.02e-05 > rtol 1e-05 ; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+      n=4: '    1,265.6 ms    4,193.2 MB   3.58x     HARD: fingerprint sum: reldiff 1.02e-05 > rtol 1e-05 (; HARD: fingerprint mean: reldiff 1.02e-05 > rtol 1e-05 ; soft: 6/12 fingerprint samples deviate (rtol 1e-05)'
+  OP vcd_nonconst:
+    size 200x208x160:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      389.6 ms      231.8 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    2,019.6 ms    2,201.9 MB   1.00x'
+      n=2: '    1,686.4 ms    1,361.9 MB   1.20x'
+      n=4: '    2,636.8 ms      894.2 MB   0.77x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    2,267.4 ms    2,218.9 MB   1.00x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '   45,106.2 ms   21,864.0 MB   1.00x'
+      n=2: '   24,045.1 ms   11,745.4 MB   1.88x'
+      n=4: '   14,454.6 ms    6,545.9 MB   3.12x     throttled'
+GEOMETRY translation:
+  OP direct_filter:
+    size 15x65x65:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        0.8 ms        6.8 MB   1.00x'
+    size 15x257x257:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        2.0 ms       52.4 MB   1.00x'
+    size 15x2048x2048:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       98.4 ms    1,024.1 MB   1.00x'
+      n=2: '       85.3 ms      800.1 MB   1.15x'
+      n=4: '       78.5 ms      672.1 MB   1.25x'
+  OP forward:
+    size 15x65x65:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        0.7 ms       12.0 MB   1.00x'
+    size 15x257x257:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        3.0 ms      172.1 MB   1.00x'
+    size 15x2048x2048:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      391.0 ms   10,535.5 MB   1.00x'
+      n=2: '      230.2 ms    4,361.6 MB   1.70x'
+      n=4: '      148.6 ms    2,439.3 MB   2.63x'
+  OP back:
+    size 15x65x65:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        0.7 ms       51.3 MB   1.00x'
+    size 15x257x257:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        1.5 ms      773.9 MB   1.00x'
+    size 15x2048x2048:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      475.2 ms   15,605.0 MB   1.00x'
+      n=2: '      498.6 ms   12,933.0 MB   0.95x'
+      n=4: '      386.5 ms    9,029.0 MB   1.23x'
+GEOMETRY multiaxis_parallel:
+  OP direct_filter:
+    size 129x113x97:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        1.2 ms       16.4 MB   1.00x'
+    size 256x224x192:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        4.4 ms       97.5 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       15.2 ms      699.0 MB   1.00x'
+      n=2: '        9.5 ms      363.0 MB   1.59x'
+      n=4: '        9.1 ms      195.0 MB   1.68x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       16.2 ms      708.1 MB   1.00x'
+      n=2: '       10.4 ms      371.5 MB   1.56x'
+      n=4: '        9.0 ms      203.5 MB   1.80x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      113.3 ms    7,884.0 MB   1.00x'
+      n=2: '       57.0 ms    3,980.0 MB   1.99x'
+      n=4: '       35.5 ms    2,025.0 MB   3.19x'
+  OP forward:
+    size 129x113x97:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        2.1 ms       56.3 MB   1.00x'
+    size 256x224x192:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       11.8 ms      204.7 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      182.2 ms      987.1 MB   1.00x'
+      n=2: '       93.1 ms      643.3 MB   1.96x'
+      n=4: '       58.5 ms      426.9 MB   3.11x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      186.7 ms      997.1 MB   1.00x'
+      n=2: '      109.3 ms      655.1 MB   1.71x'
+      n=4: '       91.3 ms      433.1 MB   2.05x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    4,826.6 ms    9,657.6 MB   1.00x     throttled'
+      n=2: '    2,502.4 ms    4,767.2 MB   1.93x'
+      n=4: '    1,321.4 ms    3,048.9 MB   3.65x     throttled'
+  OP back:
+    size 129x113x97:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '        1.8 ms       60.9 MB   1.00x'
+    size 256x224x192:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '       11.3 ms      182.7 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      140.4 ms      903.1 MB   1.00x'
+      n=2: '       88.9 ms      735.1 MB   1.58x'
+      n=4: '       53.8 ms      524.2 MB   2.61x'
+    size 513x449x385:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      164.1 ms      915.3 MB   1.00x'
+      n=2: '       87.7 ms      741.0 MB   1.87x'
+      n=4: '       53.2 ms      528.8 MB   3.09x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    4,175.6 ms    9,169.4 MB   1.00x'
+      n=2: '    2,164.3 ms    7,240.5 MB   1.93x'
+      n=4: '    1,137.3 ms    4,769.9 MB   3.67x'
+GEOMETRY denoiser:
+  OP denoise:
+    size 225x241x257:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      137.2 ms      180.3 MB   1.00x'
+    size 512x448x384:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '      495.4 ms    1,094.2 MB   1.00x'
+      n=2: '    1,136.9 ms      612.4 MB   0.44x'
+      n=4: '    2,767.1 ms      308.9 MB   0.18x'
+    size 1024x1008x992:
+      labels: '   min time      peak mem   speedup   notes'
+      n=1: '    5,665.6 ms   12,460.5 MB   1.00x'
+      n=2: '    2,865.1 ms    7,099.3 MB   1.98x'
+      n=4: '    3,940.9 ms    3,568.8 MB   1.44x'
