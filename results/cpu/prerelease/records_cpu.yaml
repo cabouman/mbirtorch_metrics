@@ -11,10 +11,10 @@ parallel|direct_filter|128x112x96|1:
     prev:
 parallel|direct_filter|129x113x97|1:
   min_ms:
-    value: 15.6356249935925
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 15.622542006894946
+    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
+    date: '20261219'
+    prev: 15.6356249935925
   mem_mb:
     value: 244.2
     commit: 02f34980685fb6e1a0deb1f561ee0bd50709dc5c
@@ -38,10 +38,10 @@ parallel|forward|128x112x96|1:
     date: '20260927'
     prev: 83.74212500348222
   mem_mb:
-    value: 413.6
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 420.4
+    value: 411.4
+    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
+    date: '20261219'
+    prev: 413.6
 parallel|forward|129x113x97|1:
   min_ms:
     value: 79.94025014340878
@@ -198,10 +198,10 @@ cone|forward|200x208x160|1:
     prev: 3956.2
 cone|back|128x112x96|1:
   min_ms:
-    value: 378.20875000033993
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 387.8929589409381
+    value: 361.66533385403454
+    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
+    date: '20261219'
+    prev: 378.20875000033993
   mem_mb:
     value: 2107.3
     commit: 296f7381d919e070f1de5065d071e94a0a3c838f
@@ -209,10 +209,10 @@ cone|back|128x112x96|1:
     prev: 2121.4
 cone|back|129x113x97|1:
   min_ms:
-    value: 445.3494579938706
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 455.65358409658074
+    value: 409.1212088242173
+    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
+    date: '20261219'
+    prev: 445.3494579938706
   mem_mb:
     value: 2207.1
     commit: 296f7381d919e070f1de5065d071e94a0a3c838f
@@ -341,10 +341,10 @@ translation|back|15x64x64|1:
     prev: 413.1
 translation|back|15x65x65|1:
   min_ms:
-    value: 3.9730416610836983
-    commit: dfd0c2b7d73c9e37be4ce27632e3b652ea0aae82
-    date: '20261118'
-    prev: 4.035749938338995
+    value: 3.9469581097364426
+    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
+    date: '20261219'
+    prev: 3.9730416610836983
   mem_mb:
     value: 409.7
     commit: 23da49bd9007d40688a8095b52d6f4ac4c5979c3
