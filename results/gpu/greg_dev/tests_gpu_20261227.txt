@@ -1,0 +1,40 @@
+Running pytest with multiple workers on all tests.
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/buzzard/.mbirtorch/regression/lib_greg_dev
+configfile: pyproject.toml
+plugins: xdist-3.9.0
+created: 4/4 workers
+4 workers [522 items]
+
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 68%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_cone_thick_slices.py: 1 warning
+tests/test_triton_cone.py: 3 warnings
+tests/test_vcd_sinograms.py: 11 warnings
+  /home/buzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/cone_beam.py:525: UserWarning: Cone angle is more than 45 degrees.  This will likely produce recon artifacts.
+    warnings.warn('Cone angle is more than 45 degrees.  This will likely '
+
+tests/test_device_policy.py: 1 warning
+tests/test_recon_smoke.py: 2 warnings
+tests/test_mace4d.py: 15 warnings
+tests/test_sharding.py: 6 warnings
+  /home/buzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/vcd_utils.py:153: UserWarning: 
+  The number of partition subsets is greater than the number of pixels in the region of reconstruction.  
+  Reducing the number of subsets to equal the number of indices.
+    warnings.warn('\nThe number of partition subsets is greater than the number of '
+
+tests/test_triton_multiaxis.py::test_multiaxis_forward_slice_tap_radius_covers_every_contributing_slice[edge]
+tests/test_triton_multiaxis.py::test_multiaxis_forward_kernel_parity[edge]
+  /home/buzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/multiaxis_parallel.py:210: UserWarning: One or more elevation angles exceed 45 degrees. This may degrade approximation quality.
+    warnings.warn("One or more elevation angles exceed 45 degrees. "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 522 passed, 41 warnings in 151.70s (0:02:31) =================
