@@ -1,0 +1,2568 @@
+kind: regression
+date: '20261227'
+platform: cpu
+sharding_by_geom:
+  parallel: true
+  cone: true
+  translation: true
+  multiaxis_parallel: true
+  denoiser: true
+device_label: CPU (arm)
+git_commit: c96c619dead838d646b3123c04e1142ed1646827
+git_commit_date: '2026-12-27T00:37:00Z'
+git_branch: greg_dev
+git_dirty: false
+git_dirty_files: []
+git_dirty_code: false
+mbirtorch_version: mbirtorch 0.2.1
+toolchain:
+  torch: 2.13.0
+  torch_cuda:
+  python: 3.12.13
+  executable: /Users/gbuzzard/miniforge3/envs/mbirtorch_regression/bin/python
+  loaded_modules:
+  triton:
+packages:
+  beautifulsoup4: 4.15.0
+  certifi: 2026.7.22
+  charset-normalizer: 3.4.9
+  contourpy: 1.3.3
+  cycler: 0.12.1
+  execnet: 2.1.2
+  filelock: 3.32.2
+  fonttools: 4.63.0
+  fsspec: 2026.7.0
+  gdown: 6.1.0
+  h5py: 3.16.0
+  idna: '3.18'
+  iniconfig: 2.3.0
+  jinja2: 3.1.6
+  joblib: 1.5.3
+  kiwisolver: 1.5.0
+  markupsafe: 3.0.3
+  matplotlib: 3.11.1
+  mbirtorch: 0.2.1
+  mpmath: 1.3.0
+  narwhals: 2.24.0
+  networkx: 3.6.1
+  numpy: 2.5.1
+  olefile: '0.47'
+  opencv-python: 5.0.0.93
+  osqp: 1.1.3
+  packaging: '26.3'
+  pillow: 12.3.0
+  pip: 26.2.1
+  pluggy: 1.6.0
+  psutil: 7.2.2
+  pygments: 2.20.0
+  pyparsing: 3.3.2
+  pysocks: 1.7.1
+  pytest: 9.1.1
+  pytest-xdist: 3.8.0
+  python-dateutil: 2.9.0.post0
+  pywavelets: 1.9.0
+  pyyaml: 6.0.3
+  requests: 2.34.2
+  ruamel.yaml: 0.19.1
+  scikit-learn: 1.9.0
+  scipy: 1.18.0
+  setuptools: 83.0.0
+  six: 1.17.0
+  soupsieve: 2.9.2
+  sympy: 1.14.0
+  threadpoolctl: 3.6.0
+  tifffile: 2026.7.31
+  torch: 2.13.0
+  tqdm: 4.70.0
+  typing_extensions: 4.16.0
+  urllib3: 2.7.0
+  wheel: 0.47.0
+kernels:
+  triton_available: false
+  reason: not a CUDA platform (torch.cuda is unavailable)
+  disable_env:
+mem_kind: cpu_rss
+dep_gen: 0
+run_reason: commit
+torch_available:
+measured_at: '2026-12-27T10:08:59-05:00'
+config:
+  geometries:
+  - parallel
+  - cone
+  - translation
+  - multiaxis_parallel
+  - denoiser
+  ops:
+  - direct_filter
+  - forward
+  - back
+  - vcd_nonconst
+  geom_ops:
+    translation:
+    - direct_filter
+    - forward
+    - back
+    multiaxis_parallel:
+    - direct_filter
+    - forward
+    - back
+    denoiser:
+    - denoise
+  device_counts:
+  - 1
+  - 2
+  - 4
+  sizes:
+    cpu:
+    - - 128
+      - 112
+      - 96
+    - - 129
+      - 113
+      - 97
+    - - 200
+      - 208
+      - 160
+    gpu:
+    - - 200
+      - 208
+      - 160
+    - - 512
+      - 448
+      - 384
+    - - 513
+      - 449
+      - 385
+    - - 1024
+      - 1008
+      - 992
+  geom_sizes:
+    multiaxis_parallel:
+      cpu:
+      - - 96
+        - 80
+        - 64
+      - - 128
+        - 112
+        - 96
+      - - 129
+        - 113
+        - 97
+      gpu:
+      - - 129
+        - 113
+        - 97
+      - - 256
+        - 224
+        - 192
+      - - 512
+        - 448
+        - 384
+      - - 513
+        - 449
+        - 385
+      - - 1024
+        - 1008
+        - 992
+    translation:
+      cpu:
+      - - 15
+        - 64
+        - 64
+      - - 15
+        - 65
+        - 65
+      gpu:
+      - - 15
+        - 65
+        - 65
+      - - 15
+        - 257
+        - 257
+      - - 15
+        - 2048
+        - 2048
+    denoiser:
+      cpu:
+      - - 128
+        - 144
+        - 160
+      - - 225
+        - 241
+        - 257
+      gpu:
+      - - 225
+        - 241
+        - 257
+      - - 512
+        - 448
+        - 384
+      - - 1024
+        - 1008
+        - 992
+  single_trial_sizes:
+  - 1024x1008x992
+  vcd_iterations: 3
+  weight_mode: nonconstant
+  weight_seed: 13
+  denoise_iterations: 20
+  denoise_sigma: 0.1
+  denoise_sharpness: 0.0
+  warmup: 1
+  trials_by_op:
+    direct_filter: 3
+    forward: 3
+    back: 3
+    vcd_nonconst: 1
+    denoise: 1
+  cone_sdd_over_channels: 4.0
+  multiaxis_elevation_deg: 25.0
+  tct_sdd: 190000.0
+  tct_sid: 70000.0
+  tct_delta_det: 75.0
+  tct_num_x: 5
+  tct_num_z: 3
+  tct_recon_rows: 40
+  input_seed: 0
+  measure_seed: 7
+  out_dir: /Users/gbuzzard/.mbirtorch/regression/metrics/results/cpu/greg_dev
+  date: '20261227'
+  run_tag: greg_dev
+  dep_gen: 0
+  run_reason: commit
+  torch_available: ''
+  lib_root: /Users/gbuzzard/.mbirtorch/regression/lib_greg_dev
+  gate: true
+  compare_to_prior: true
+  mem_hard_pct: 8.0
+  mem_gate_window: 1
+  speedup_warn_pct: 15.0
+  time_soft_pct: 25.0
+  time_gate_min_ms: 100.0
+  fp_rtol_single: 1e-05
+  fp_rtol_iter: 0.0001
+  k_sample_tol: 1
+  backend: torch
+device_counts:
+- 1
+cells:
+- n_devices: 1
+  min_ms: 14.621457550674677
+  mean_ms: 14.939096911499897
+  std_ms: 0.3057320876740559
+  mem_mb: 251.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 121.67041437850756
+    mean: 8.840681848326732e-05
+    l2norm: 2.411304062827065
+    min: -0.005639122799038887
+    max: 0.005898566916584969
+    samples:
+    - 0.0034595339093357325
+    - -0.0029358051251620054
+    - -0.003781904699280858
+    - 0.00018731986347120255
+    - -0.00426776148378849
+    - -0.0015429793857038021
+    - -0.0033891235943883657
+    - 3.4082600905094295e-05
+    - 0.0007429931429214776
+    - 0.0032440773211419582
+    - -0.0024153832346200943
+    - -0.0014064167626202106
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 231.9
+  mem_peaks_trial_mb:
+  - 236.7
+  - 244.2
+  - 251.7
+  geometry: parallel
+  op: direct_filter
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 15.527457930147648
+  mean_ms: 15.968541925152143
+  std_ms: 0.3231394029762197
+  mem_mb: 247.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 123.07026884429982
+    mean: 8.703887344368923e-05
+    l2norm: 2.425036355437873
+    min: -0.005629724822938442
+    max: 0.00585644505918026
+    samples:
+    - 0.0034327164757996798
+    - 0.0025218906812369823
+    - 0.000484970718389377
+    - 0.0019614079501479864
+    - -0.0005479540559463203
+    - -0.003211044939234853
+    - -0.002756069414317608
+    - 0.002871439093723893
+    - 0.0026057022623717785
+    - -0.0025497074238955975
+    - -0.0004611321783158928
+    - -3.585260856198146e-05
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 238.2
+  mem_peaks_trial_mb:
+  - 246.0
+  - 247.1
+  - 247.3
+  geometry: parallel
+  op: direct_filter
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 196.64262467995286
+  mean_ms: 198.74484712878862
+  std_ms: 1.6653604628305299
+  mem_mb: 308.0
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 243.12058383651652
+    mean: 3.6526530023515103e-05
+    l2norm: 3.3877316510190614
+    min: -0.0036670754197984934
+    max: 0.0037722557317465544
+    samples:
+    - 0.00221255817450583
+    - 0.0014452870236709714
+    - -0.0025227507576346397
+    - 0.003153252648189664
+    - -0.0010805769124999642
+    - -0.00022114986495580524
+    - -0.00034414694528095424
+    - -0.001699943793937564
+    - 0.0005036760703660548
+    - 0.0023297639563679695
+    - -0.001011702581308782
+    - 0.0009685881668701768
+    shape:
+    - 200
+    - 208
+    - 160
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 297.2
+  mem_peaks_trial_mb:
+  - 306.1
+  - 308.0
+  - 308.0
+  geometry: parallel
+  op: direct_filter
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 83.62216735258698
+  mean_ms: 86.25155625243981
+  std_ms: 2.1473350117610797
+  mem_mb: 444.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 67208.72268622613
+    mean: 0.04883446298234204
+    l2norm: 8480.540633183446
+    min: -37.287410736083984
+    max: 37.35995864868164
+    samples:
+    - 0.0
+    - 4.149536609649658
+    - 13.904651641845703
+    - 5.792361259460449
+    - -4.903990268707275
+    - 5.743357181549072
+    - -8.297246932983398
+    - 4.763447284698486
+    - 7.409765243530273
+    - -8.66161823272705
+    - -12.315804481506348
+    - -0.42526987195014954
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 406.4
+  mem_peaks_trial_mb:
+  - 420.5
+  - 430.2
+  - 444.3
+  geometry: parallel
+  op: forward
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 90.6342500820756
+  mean_ms: 91.7778469932576
+  std_ms: 1.2343821664920736
+  mem_mb: 439.9
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 81957.82702353416
+    mean: 0.05796295889339453
+    l2norm: 8630.744729329013
+    min: -43.268131256103516
+    max: 36.662322998046875
+    samples:
+    - -1.5963298082351685
+    - 12.304085731506348
+    - -1.6964762210845947
+    - -6.703130722045898
+    - 2.9179704189300537
+    - -8.643877983093262
+    - 4.651131629943848
+    - 6.854498863220215
+    - 3.4091787338256836
+    - 6.6724162101745605
+    - 6.187674045562744
+    - -0.11367745697498322
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 417.7
+  mem_peaks_trial_mb:
+  - 427.1
+  - 437.1
+  - 439.9
+  geometry: parallel
+  op: forward
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 674.9528329819441
+  mean_ms: 697.6076943489412
+  std_ms: 27.878798464578022
+  mem_mb: 518.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 358686.975891626
+    mean: 0.05388926921448708
+    l2norm: 24087.359881104443
+    min: -52.23190689086914
+    max: 53.04945373535156
+    samples:
+    - 0.0
+    - -7.771563529968262
+    - -10.209135055541992
+    - 4.163428783416748
+    - 17.50635528564453
+    - -9.257892608642578
+    - -2.231802225112915
+    - -14.055249214172363
+    - -7.573142051696777
+    - -3.212557792663574
+    - 5.3824357986450195
+    - 0.10079687833786011
+    shape:
+    - 200
+    - 208
+    - 160
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 495.9
+  mem_peaks_trial_mb:
+  - 502.4
+  - 509.0
+  - 518.7
+  geometry: parallel
+  op: forward
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 63.2124999538064
+  mean_ms: 76.52250009899338
+  std_ms: 9.586268440024048
+  mem_mb: 444.5
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 50797810.85935211
+    mean: 64.06100037751224
+    l2norm: 57097.189073495676
+    min: 51.6820068359375
+    max: 77.01337432861328
+    samples:
+    - 63.85456466674805
+    - 59.26615905761719
+    - 64.08453369140625
+    - 62.654693603515625
+    - 62.96388244628906
+    - 67.53361511230469
+    - 61.34062957763672
+    - 60.091209411621094
+    - 67.61042785644531
+    - 62.27722930908203
+    - 63.25444030761719
+    - 64.54106140136719
+    shape:
+    - 7080
+    - 112
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 413.6
+  mem_peaks_trial_mb:
+  - 424.4
+  - 444.5
+  - 444.5
+  geometry: parallel
+  op: back
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 69.07162489369512
+  mean_ms: 75.65465274577339
+  std_ms: 8.97861522246484
+  mem_mb: 460.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 52604358.38254166
+    mean: 64.53976090679643
+    l2norm: 58319.91742169841
+    min: 51.51283645629883
+    max: 76.95693969726562
+    samples:
+    - 63.50739288330078
+    - 60.03049850463867
+    - 63.512718200683594
+    - 61.71930694580078
+    - 66.30990600585938
+    - 65.98216247558594
+    - 63.27376937866211
+    - 65.61687469482422
+    - 64.51998138427734
+    - 66.10014343261719
+    - 62.327491760253906
+    - 65.65550231933594
+    shape:
+    - 7213
+    - 113
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 424.0
+  mem_peaks_trial_mb:
+  - 431.9
+  - 446.1
+  - 460.7
+  geometry: parallel
+  op: back
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 585.0858329795301
+  mean_ms: 635.511708445847
+  std_ms: 42.4160679871318
+  mem_mb: 526.9
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 413043847.06075287
+    mean: 100.00945438424756
+    l2norm: 203363.3590430903
+    min: 82.79074096679688
+    max: 117.6526107788086
+    samples:
+    - 104.37152862548828
+    - 100.29893493652344
+    - 94.13727569580078
+    - 99.29058074951172
+    - 96.4194564819336
+    - 99.93584442138672
+    - 101.01953125
+    - 106.16950225830078
+    - 103.24796295166016
+    - 101.75662231445312
+    - 101.75853729248047
+    - 100.40339660644531
+    shape:
+    - 19856
+    - 208
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 496.1
+  mem_peaks_trial_mb:
+  - 511.1
+  - 516.2
+  - 526.9
+  geometry: parallel
+  op: back
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - mem_mb
+- n_devices: 1
+  min_ms: 1320.0113750062883
+  mean_ms: 1320.0113750062883
+  std_ms: 0.0
+  mem_mb: 601.0
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 5328.543269056719
+    mean: 0.005162356682726391
+    l2norm: 25.020919998941917
+    min: -0.14118856191635132
+    max: 0.16999408602714539
+    samples:
+    - 0.0
+    - -0.02634606510400772
+    - 0.01135371532291174
+    - 0.052830666303634644
+    - 0.03560543805360794
+    - -0.007554373703896999
+    - 0.03605552017688751
+    - 0.06331948190927505
+    - 0.029036087915301323
+    - -0.029288675636053085
+    - -0.011312455870211124
+    - 0.0
+    shape:
+    - 96
+    - 96
+    - 112
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 587.0
+  mem_peaks_trial_mb:
+  - 601.0
+  geometry: parallel
+  op: vcd_nonconst
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 1
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 1427.2227501496673
+  mean_ms: 1427.2227501496673
+  std_ms: 0.0
+  mem_mb: 630.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 5422.476578234651
+    mean: 0.005100065723398564
+    l2norm: 25.256217195452116
+    min: -0.13319289684295654
+    max: 0.1787235289812088
+    samples:
+    - 0.0
+    - 0.0
+    - -0.035569414496421814
+    - 0.06749600172042847
+    - -0.004763906355947256
+    - 0.015895729884505272
+    - 0.022712664678692818
+    - -0.026747677475214005
+    - 0.0426870658993721
+    - 0.002869962714612484
+    - 0.0
+    - 0.0
+    shape:
+    - 97
+    - 97
+    - 113
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 573.6
+  mem_peaks_trial_mb:
+  - 630.7
+  geometry: parallel
+  op: vcd_nonconst
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 1
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 9569.655458908528
+  mean_ms: 9569.655458908528
+  std_ms: 0.0
+  mem_mb: 862.6
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 16547.602717185062
+    mean: 0.003107647745865584
+    l2norm: 40.705962742036014
+    min: -0.0981697142124176
+    max: 0.13086210191249847
+    samples:
+    - 0.0
+    - 0.03932083025574684
+    - 0.0
+    - -0.016687653958797455
+    - -0.021023593842983246
+    - 0.029211532324552536
+    - 0.017191292718052864
+    - -0.018545428290963173
+    - 0.018289484083652496
+    - 0.0
+    - 0.027749234810471535
+    - 0.0
+    shape:
+    - 160
+    - 160
+    - 208
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 810.1
+  mem_peaks_trial_mb:
+  - 862.6
+  geometry: parallel
+  op: vcd_nonconst
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 1
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 18.543165642768145
+  mean_ms: 18.68627779185772
+  std_ms: 0.15981870341116086
+  mem_mb: 262.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 478.0481300899363
+    mean: 0.00034735407517928085
+    l2norm: 9.52798908824889
+    min: -0.022268077358603477
+    max: 0.023235639557242393
+    samples:
+    - 0.013351169414818287
+    - -0.011687133461236954
+    - -0.015058538876473904
+    - 0.0007340301526710391
+    - -0.016889818012714386
+    - -0.006110947113484144
+    - -0.013427144847810268
+    - 0.0001341867755400017
+    - 0.0029129614122211933
+    - 0.012917698360979557
+    - -0.009618725627660751
+    - -0.005432873032987118
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 243.9
+  mem_peaks_trial_mb:
+  - 254.9
+  - 256.4
+  - 262.8
+  geometry: cone
+  op: direct_filter
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 19.49841668829322
+  mean_ms: 19.837722182273865
+  std_ms: 0.2465368329714152
+  mem_mb: 261.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 483.5593830161599
+    mean: 0.0003419872592794891
+    l2norm: 9.58238290766695
+    min: -0.022226989269256592
+    max: 0.023067347705364227
+    samples:
+    - 0.013248401693999767
+    - 0.009980113245546818
+    - 0.001938388915732503
+    - 0.007778442930430174
+    - -0.0021548739168792963
+    - -0.01269802451133728
+    - -0.010892871767282486
+    - 0.011286661028862
+    - 0.010332757607102394
+    - -0.010185944847762585
+    - -0.0018249383429065347
+    - -0.0001433727884432301
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 244.1
+  mem_peaks_trial_mb:
+  - 257.7
+  - 258.9
+  - 261.3
+  geometry: cone
+  op: direct_filter
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 227.21308283507824
+  mean_ms: 227.52408295248947
+  std_ms: 0.3933401865241294
+  mem_mb: 333.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 953.3358093791514
+    mean: 0.0001432295386687427
+    l2norm: 13.364600724123418
+    min: -0.014468771405518055
+    max: 0.014785382896661758
+    samples:
+    - 0.008495360612869263
+    - 0.005683647468686104
+    - -0.010059403255581856
+    - 0.012608746066689491
+    - -0.004284590948373079
+    - -0.0008600797737017274
+    - -0.0013396553695201874
+    - -0.00674192700535059
+    - 0.0020143287256360054
+    - 0.00928938016295433
+    - -0.003978687804192305
+    - 0.003717820392921567
+    shape:
+    - 200
+    - 208
+    - 160
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 319.7
+  mem_peaks_trial_mb:
+  - 326.2
+  - 328.1
+  - 333.8
+  geometry: cone
+  op: direct_filter
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 187.63591721653938
+  mean_ms: 189.3001807232698
+  std_ms: 1.587696483271853
+  mem_mb: 1040.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 42379.187071626366
+    mean: 0.030793098865055896
+    l2norm: 3472.3377525629708
+    min: -17.822933197021484
+    max: 15.570069313049316
+    samples:
+    - 0.2152692675590515
+    - 1.1534004211425781
+    - 0.07773473858833313
+    - -3.548199415206909
+    - -1.9736528396606445
+    - 4.496998310089111
+    - -2.083531379699707
+    - 0.31597983837127686
+    - -2.3476312160491943
+    - 0.6709721684455872
+    - -1.9331893920898438
+    - 2.235198974609375
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1015.8
+  mem_peaks_trial_mb:
+  - 1034.9
+  - 1037.5
+  - 1040.3
+  geometry: cone
+  op: forward
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 191.57187500968575
+  mean_ms: 195.70972196136913
+  std_ms: 4.411581832554816
+  mem_mb: 1077.1
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 25963.416849669753
+    mean: 0.01836208350371879
+    l2norm: 3548.943420245582
+    min: -15.127752304077148
+    max: 16.64324951171875
+    samples:
+    - -0.33885765075683594
+    - 1.745566725730896
+    - -1.0191161632537842
+    - 1.5984162092208862
+    - -2.83770751953125
+    - -3.280165910720825
+    - -1.9439588785171509
+    - -1.132635235786438
+    - 2.423733711242676
+    - 7.314551830291748
+    - 0.10571744292974472
+    - -0.1501353234052658
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1033.9
+  mem_peaks_trial_mb:
+  - 1046.5
+  - 1060.8
+  - 1077.1
+  geometry: cone
+  op: forward
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 1560.7716250233352
+  mean_ms: 1573.6844027414918
+  std_ms: 9.182181706767432
+  mem_mb: 4040.1
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 161088.29699488252
+    mean: 0.024201967697548454
+    l2norm: 9881.995297908796
+    min: -21.954984664916992
+    max: 21.881790161132812
+    samples:
+    - -2.078789472579956
+    - -1.7244917154312134
+    - -3.4097652435302734
+    - -4.844094753265381
+    - -0.2988509237766266
+    - -0.8683316111564636
+    - -2.4349069595336914
+    - 7.129472732543945
+    - 0.08168360590934753
+    - 6.229832649230957
+    - -4.622297286987305
+    - 1.7309788465499878
+    shape:
+    - 200
+    - 208
+    - 160
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 3535.1
+  mem_peaks_trial_mb:
+  - 3994.0
+  - 4036.6
+  - 4040.1
+  geometry: cone
+  op: forward
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 172.43787506595254
+  mean_ms: 172.869097130994
+  std_ms: 0.30506774404715437
+  mem_mb: 1038.1
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 25046421.558793962
+    mean: 31.585983604209495
+    l2norm: 28440.128415243005
+    min: 0.9871487617492676
+    max: 42.65794372558594
+    samples:
+    - 16.6298770904541
+    - 30.458106994628906
+    - 29.13912010192871
+    - 33.914119720458984
+    - 34.1201286315918
+    - 33.10064697265625
+    - 31.384113311767578
+    - 28.925125122070312
+    - 30.735366821289062
+    - 37.39820098876953
+    - 31.978282928466797
+    - 12.309412002563477
+    shape:
+    - 7080
+    - 112
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1012.9
+  mem_peaks_trial_mb:
+  - 1032.0
+  - 1035.1
+  - 1038.1
+  geometry: cone
+  op: back
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 184.5122091472149
+  mean_ms: 187.40334749842683
+  std_ms: 3.0667186007984415
+  mem_mb: 1099.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 25938624.21848303
+    mean: 31.823838495247678
+    l2norm: 29049.74741131073
+    min: 0.868432343006134
+    max: 43.1359977722168
+    samples:
+    - 14.477272987365723
+    - 32.77061462402344
+    - 30.80388832092285
+    - 34.56017303466797
+    - 31.26959228515625
+    - 28.600513458251953
+    - 35.58324432373047
+    - 36.037410736083984
+    - 30.00035858154297
+    - 35.02847671508789
+    - 31.836795806884766
+    - 15.911656379699707
+    shape:
+    - 7213
+    - 113
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1036.5
+  mem_peaks_trial_mb:
+  - 1048.8
+  - 1076.8
+  - 1099.7
+  geometry: cone
+  op: back
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 1470.0412503443658
+  mean_ms: 1488.0264308303595
+  std_ms: 17.369465013698797
+  mem_mb: 4043.1
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 203787694.16401118
+    mean: 49.34269387765256
+    l2norm: 101388.63758915529
+    min: 0.7516170740127563
+    max: 66.42935180664062
+    samples:
+    - 26.20754623413086
+    - 55.6531867980957
+    - 46.64862060546875
+    - 55.72365188598633
+    - 54.18208694458008
+    - 44.75183868408203
+    - 53.150238037109375
+    - 46.692203521728516
+    - 42.660972595214844
+    - 56.330440521240234
+    - 48.07957077026367
+    - 20.77614402770996
+    shape:
+    - 19856
+    - 208
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 3659.5
+  mem_peaks_trial_mb:
+  - 3977.3
+  - 4004.2
+  - 4043.1
+  geometry: cone
+  op: back
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 2316.6292500682175
+  mean_ms: 2316.6292500682175
+  std_ms: 0.0
+  mem_mb: 1443.1
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 11032.875432210545
+    mean: 0.010688782157012014
+    l2norm: 51.72555023044866
+    min: -0.2878723442554474
+    max: 0.39757251739501953
+    samples:
+    - 0.0
+    - -0.11264657974243164
+    - -0.01945767179131508
+    - -0.013010265305638313
+    - 0.0814599096775055
+    - -0.0007423132192343473
+    - 0.034663956612348557
+    - -0.0011424543336033821
+    - -0.022913722321391106
+    - 0.03292713314294815
+    - 0.03754081949591637
+    - 0.0
+    shape:
+    - 96
+    - 96
+    - 112
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1430.9
+  mem_peaks_trial_mb:
+  - 1443.1
+  geometry: cone
+  op: vcd_nonconst
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 1
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 2511.711500119418
+  mean_ms: 2511.711500119418
+  std_ms: 0.0
+  mem_mb: 1492.9
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 11235.543562238729
+    mean: 0.01056749803872467
+    l2norm: 52.289661186690154
+    min: -0.2645500600337982
+    max: 0.48407813906669617
+    samples:
+    - 0.0
+    - 0.0
+    - 0.015520704910159111
+    - -0.09381096065044403
+    - 0.023489244282245636
+    - 0.08349036425352097
+    - 0.06064990162849426
+    - 0.03259538486599922
+    - -0.01548926904797554
+    - -0.032625582069158554
+    - 0.0
+    - 0.0
+    shape:
+    - 97
+    - 97
+    - 113
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1461.0
+  mem_peaks_trial_mb:
+  - 1492.9
+  geometry: cone
+  op: vcd_nonconst
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 1
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 17003.261166159064
+  mean_ms: 17003.261166159064
+  std_ms: 0.0
+  mem_mb: 6058.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 34187.04230079781
+    mean: 0.006420342980167858
+    l2norm: 79.71284464658486
+    min: -0.21143536269664764
+    max: 0.27097654342651367
+    samples:
+    - 0.0
+    - -0.0664178878068924
+    - 0.0
+    - 0.032829008996486664
+    - 0.01266020629554987
+    - -0.01742444932460785
+    - 0.03187971189618111
+    - -0.04503244906663895
+    - 0.03371899202466011
+    - 0.0
+    - -0.03903932869434357
+    - 0.0
+    shape:
+    - 160
+    - 160
+    - 208
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 4399.0
+  mem_peaks_trial_mb:
+  - 6058.8
+  geometry: cone
+  op: vcd_nonconst
+  size: 200x208x160
+  recon_shape:
+  - 160
+  - 160
+  - 208
+  trials: 1
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 5.808624904602766
+  mean_ms: 6.018666705737512
+  std_ms: 0.16632244100399543
+  mem_mb: 219.5
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 0.000417136896195526
+    mean: 6.789337503182389e-09
+    l2norm: 0.0001687048015166743
+    min: -1.830459382290428e-06
+    max: 1.869534116849536e-06
+    samples:
+    - 2.9775523557873384e-07
+    - -5.416081307885178e-07
+    - 2.365282227856368e-07
+    - 6.664582770099514e-07
+    - -2.0077791873518435e-07
+    - -1.8102225851635012e-07
+    - -3.18666536713863e-07
+    - 8.786689704720629e-07
+    - -4.5624491917806153e-07
+    - 8.292224151773552e-07
+    - -3.6374547107698163e-07
+    - -1.317093136776747e-07
+    shape:
+    - 15
+    - 64
+    - 64
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 215.5
+  mem_peaks_trial_mb:
+  - 217.5
+  - 218.0
+  - 219.5
+  geometry: translation
+  op: direct_filter
+  size: 15x64x64
+  recon_shape:
+  - 40
+  - 64
+  - 64
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 2.2262083366513252
+  mean_ms: 2.316500215480725
+  std_ms: 0.06621081961558285
+  mem_mb: 228.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 0.00048534965544570936
+    mean: 7.658377206243934e-09
+    l2norm: 0.00017422689724063854
+    min: -1.8334078504267381e-06
+    max: 1.9155691006744746e-06
+    samples:
+    - 3.0132738970678474e-07
+    - -1.0855197274395322e-07
+    - -2.2336507754516787e-07
+    - -5.365046149563568e-07
+    - 7.074278300933656e-07
+    - -1.2571093748192652e-06
+    - -1.0056085102405631e-06
+    - 1.1619509905358427e-06
+    - 1.8652876576652488e-07
+    - 5.773064799541316e-07
+    - 1.932988880071206e-08
+    - -5.226345365372253e-07
+    shape:
+    - 15
+    - 65
+    - 65
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 216.0
+  mem_peaks_trial_mb:
+  - 220.3
+  - 223.4
+  - 228.7
+  geometry: translation
+  op: direct_filter
+  size: 15x65x65
+  recon_shape:
+  - 40
+  - 65
+  - 65
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 9.240417275577784
+  mean_ms: 10.729861135284105
+  std_ms: 1.9542707629020948
+  mem_mb: 391.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 102674.47233904235
+    mean: 1.6711339898932673
+    l2norm: 26264.496984064204
+    min: -582.5796508789062
+    max: 592.513427734375
+    samples:
+    - 0.0
+    - 0.0
+    - -176.96324157714844
+    - 0.0
+    - 0.0
+    - -14.461578369140625
+    - 235.38973999023438
+    - 0.0
+    - 0.0
+    - 192.23289489746094
+    - 0.0
+    - 0.0
+    shape:
+    - 15
+    - 64
+    - 64
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 390.8
+  mem_peaks_trial_mb:
+  - 390.9
+  - 391.1
+  - 391.8
+  geometry: translation
+  op: forward
+  size: 15x64x64
+  recon_shape:
+  - 40
+  - 64
+  - 64
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 9.608457796275616
+  mean_ms: 10.919944227983555
+  std_ms: 1.4504672393701494
+  mem_mb: 390.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 97699.32015880942
+    mean: 1.5416066297248034
+    l2norm: 20608.97040023729
+    min: -579.0067749023438
+    max: 559.8085327148438
+    samples:
+    - 0.0
+    - 0.0
+    - -144.89422607421875
+    - 0.0
+    - 95.8108139038086
+    - 0.0
+    - 0.0
+    - -59.733985900878906
+    - 0.0
+    - 92.62716674804688
+    - 0.0
+    - 0.0
+    shape:
+    - 15
+    - 65
+    - 65
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 389.0
+  mem_peaks_trial_mb:
+  - 389.4
+  - 390.3
+  - 390.3
+  geometry: translation
+  op: forward
+  size: 15x65x65
+  recon_shape:
+  - 40
+  - 65
+  - 65
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - mem_mb
+- n_devices: 1
+  min_ms: 3.4109577536582947
+  mean_ms: 3.5019305845101676
+  std_ms: 0.06845359088203411
+  mem_mb: 416.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 15764928.04360199
+    mean: 96.22148464112543
+    l2norm: 40035.97095105365
+    min: 18.909408569335938
+    max: 185.02117919921875
+    samples:
+    - 84.65913391113281
+    - 113.69725799560547
+    - 114.35394287109375
+    - 62.48158645629883
+    - 111.38765716552734
+    - 81.1483383178711
+    - 68.43402862548828
+    - 71.6041030883789
+    - 88.44672393798828
+    - 97.67245483398438
+    - 114.70082092285156
+    - 70.406982421875
+    shape:
+    - 2560
+    - 64
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 410.6
+  mem_peaks_trial_mb:
+  - 411.9
+  - 414.4
+  - 416.8
+  geometry: translation
+  op: back
+  size: 15x64x64
+  recon_shape:
+  - 40
+  - 64
+  - 64
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 3.428666852414608
+  mean_ms: 4.065236387153466
+  std_ms: 0.8429563446906593
+  mem_mb: 414.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 16246865.585533142
+    mean: 96.13529932268132
+    l2norm: 40337.55299234468
+    min: 38.45085906982422
+    max: 177.41014099121094
+    samples:
+    - 80.66661071777344
+    - 95.4543685913086
+    - 98.63378143310547
+    - 90.1314926147461
+    - 129.02047729492188
+    - 96.72209930419922
+    - 70.96926879882812
+    - 81.38926696777344
+    - 65.64457702636719
+    - 135.4440460205078
+    - 91.60086059570312
+    - 61.260528564453125
+    shape:
+    - 2600
+    - 65
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 411.4
+  mem_peaks_trial_mb:
+  - 413.4
+  - 414.7
+  - 414.7
+  geometry: translation
+  op: back
+  size: 15x65x65
+  recon_shape:
+  - 40
+  - 65
+  - 65
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+- n_devices: 1
+  min_ms: 6.155458744615316
+  mean_ms: 6.209875301768382
+  std_ms: 0.04701333683220151
+  mem_mb: 232.2
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 81.8961159216808
+    mean: 0.00016661807438493002
+    l2norm: 1.925926334426446
+    min: -0.007425807882100344
+    max: 0.007851040922105312
+    samples:
+    - 0.004617161583155394
+    - 6.468813808169215e-05
+    - 0.0022769272327423096
+    - -0.0015824547735974193
+    - 0.000315257377224043
+    - 0.0030303827952593565
+    - 0.0021105697378516197
+    - -0.003926572389900684
+    - 0.0008459180826321244
+    - -0.002102514961734414
+    - 0.0036801593378186226
+    - 0.0005778675549663603
+    shape:
+    - 96
+    - 80
+    - 64
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 221.4
+  mem_peaks_trial_mb:
+  - 225.8
+  - 230.7
+  - 232.2
+  geometry: multiaxis_parallel
+  op: direct_filter
+  size: 96x80x64
+  recon_shape:
+  - 64
+  - 64
+  - 80
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 15.049875248223543
+  mean_ms: 15.155111129085222
+  std_ms: 0.13641061360956847
+  mem_mb: 251.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 121.67041437850756
+    mean: 8.840681848326732e-05
+    l2norm: 2.411304062827065
+    min: -0.005639122799038887
+    max: 0.005898566916584969
+    samples:
+    - 0.0034595339093357325
+    - -0.0029358051251620054
+    - -0.003781904699280858
+    - 0.00018731986347120255
+    - -0.00426776148378849
+    - -0.0015429793857038021
+    - -0.0033891235943883657
+    - 3.4082600905094295e-05
+    - 0.0007429931429214776
+    - 0.0032440773211419582
+    - -0.0024153832346200943
+    - -0.0014064167626202106
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 240.7
+  mem_peaks_trial_mb:
+  - 243.0
+  - 251.8
+  - 251.8
+  geometry: multiaxis_parallel
+  op: direct_filter
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 17.029582988470793
+  mean_ms: 17.295249582578737
+  std_ms: 0.19936086717707646
+  mem_mb: 266.6
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 123.07026884429982
+    mean: 8.703887344368923e-05
+    l2norm: 2.425036355437873
+    min: -0.005629724822938442
+    max: 0.00585644505918026
+    samples:
+    - 0.0034327164757996798
+    - 0.0025218906812369823
+    - 0.000484970718389377
+    - 0.0019614079501479864
+    - -0.0005479540559463203
+    - -0.003211044939234853
+    - -0.002756069414317608
+    - 0.002871439093723893
+    - 0.0026057022623717785
+    - -0.0025497074238955975
+    - -0.0004611321783158928
+    - -3.585260856198146e-05
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 243.2
+  mem_peaks_trial_mb:
+  - 251.2
+  - 260.0
+  - 266.6
+  geometry: multiaxis_parallel
+  op: direct_filter
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 63.98516707122326
+  mean_ms: 68.14437499269843
+  std_ms: 3.5485560597537757
+  mem_mb: 1116.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 32549.00283196936
+    mean: 0.06622111578769808
+    l2norm: 3353.1063789035074
+    min: -27.643526077270508
+    max: 25.707231521606445
+    samples:
+    - 0.0
+    - 4.566473007202148
+    - 9.079026222229004
+    - 3.841174602508545
+    - 3.290588855743408
+    - -0.8152673244476318
+    - -0.2440330982208252
+    - -13.749368667602539
+    - -5.1424880027771
+    - -4.002791404724121
+    - -5.351408958435059
+    - 0.0
+    shape:
+    - 96
+    - 80
+    - 64
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 1107.3
+  mem_peaks_trial_mb:
+  - 1111.0
+  - 1113.5
+  - 1116.7
+  geometry: multiaxis_parallel
+  op: forward
+  size: 96x80x64
+  recon_shape:
+  - 64
+  - 64
+  - 80
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 263.48945777863264
+  mean_ms: 267.4531526863575
+  std_ms: 3.4198595037724018
+  mem_mb: 2366.5
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 72678.50321863759
+    mean: 0.05280885476149611
+    l2norm: 6891.560512202536
+    min: -34.04985046386719
+    max: 32.13727951049805
+    samples:
+    - 0.0
+    - 1.1898255348205566
+    - 1.9841912984848022
+    - 4.499131202697754
+    - 3.631610870361328
+    - 1.563098669052124
+    - 9.041364669799805
+    - 2.1518657207489014
+    - -4.904719829559326
+    - -4.460355758666992
+    - 2.7394003868103027
+    - 0.0
+    shape:
+    - 128
+    - 112
+    - 96
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 2351.4
+  mem_peaks_trial_mb:
+  - 2354.1
+  - 2361.2
+  - 2366.5
+  geometry: multiaxis_parallel
+  op: forward
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 281.13537514582276
+  mean_ms: 297.95016658802825
+  std_ms: 16.950687503240623
+  mem_mb: 2539.0
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 70627.16648131075
+    mean: 0.049949586222407104
+    l2norm: 7058.329935680539
+    min: -32.81513214111328
+    max: 35.45733642578125
+    samples:
+    - 0.0
+    - 5.495319843292236
+    - -9.581562995910645
+    - -5.593166351318359
+    - -7.497615814208984
+    - -3.2758407592773438
+    - 2.0172581672668457
+    - 5.113753318786621
+    - 12.63913631439209
+    - -7.235347747802734
+    - -4.91933012008667
+    - 0.0
+    shape:
+    - 129
+    - 113
+    - 97
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 2448.8
+  mem_peaks_trial_mb:
+  - 2489.9
+  - 2502.4
+  - 2539.0
+  geometry: multiaxis_parallel
+  op: forward
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 18.476041965186596
+  mean_ms: 19.78227791065971
+  std_ms: 0.9382793880908125
+  mem_mb: 569.4
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 11477312.858537674
+    mean: 46.33927995210624
+    l2norm: 23261.617648336112
+    min: 8.030990600585938
+    max: 57.291831970214844
+    samples:
+    - 23.819358825683594
+    - 46.84787368774414
+    - 48.20337677001953
+    - 46.535648345947266
+    - 49.292823791503906
+    - 47.950138092041016
+    - 47.405029296875
+    - 45.79509353637695
+    - 43.51222229003906
+    - 46.80250549316406
+    - 48.5014762878418
+    - 26.30425262451172
+    shape:
+    - 3096
+    - 80
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 563.8
+  mem_peaks_trial_mb:
+  - 563.8
+  - 565.8
+  - 569.4
+  geometry: multiaxis_parallel
+  op: back
+  size: 96x80x64
+  recon_shape:
+  - 64
+  - 64
+  - 80
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 76.46220782771707
+  mean_ms: 76.7451524734497
+  std_ms: 0.23536703238152115
+  mem_mb: 834.8
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 48728561.46719742
+    mean: 61.45147481234541
+    l2norm: 55256.39682545215
+    min: 9.164831161499023
+    max: 74.68516540527344
+    samples:
+    - 33.284629821777344
+    - 66.2386474609375
+    - 65.69422912597656
+    - 62.37995529174805
+    - 65.22406005859375
+    - 66.29621124267578
+    - 63.104148864746094
+    - 66.97966003417969
+    - 61.72150802612305
+    - 65.9136962890625
+    - 63.57557678222656
+    - 35.001991271972656
+    shape:
+    - 7080
+    - 112
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 796.1
+  mem_peaks_trial_mb:
+  - 810.0
+  - 831.7
+  - 834.8
+  geometry: multiaxis_parallel
+  op: back
+  size: 128x112x96
+  recon_shape:
+  - 96
+  - 96
+  - 112
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 83.78695789724588
+  mean_ms: 86.59745830421646
+  std_ms: 3.539317662987201
+  mem_mb: 851.3
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 50456196.45944595
+    mean: 61.90420253922791
+    l2norm: 56432.626569042055
+    min: 9.58582878112793
+    max: 75.21392822265625
+    samples:
+    - 38.01287078857422
+    - 67.08786010742188
+    - 62.94196701049805
+    - 63.20402908325195
+    - 65.52477264404297
+    - 67.25369262695312
+    - 58.60150909423828
+    - 66.82572174072266
+    - 66.66265869140625
+    - 62.45992660522461
+    - 63.926109313964844
+    - 37.3227424621582
+    shape:
+    - 7213
+    - 113
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 827.6
+  mem_peaks_trial_mb:
+  - 844.8
+  - 844.9
+  - 851.3
+  geometry: multiaxis_parallel
+  op: back
+  size: 129x113x97
+  recon_shape:
+  - 97
+  - 97
+  - 113
+  trials: 3
+  speedup: 1.0
+  new_records:
+  - min_ms
+  - mem_mb
+- n_devices: 1
+  min_ms: 678.1522911041975
+  mean_ms: 678.1522911041975
+  std_ms: 0.0
+  mem_mb: 506.9
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 603.81876688212
+    mean: 0.00020474540435184735
+    l2norm: 1667.158485466085
+    min: -4.918753623962402
+    max: 4.814284324645996
+    samples:
+    - 1.0977518558502197
+    - -0.9373771548271179
+    - -0.003120003268122673
+    - 0.6353048086166382
+    - -0.14361472427845
+    - -1.173021674156189
+    - -0.23195284605026245
+    - -1.6153777837753296
+    - -0.032930612564086914
+    - 0.8794552683830261
+    - 0.7834674119949341
+    - 1.2655038833618164
+    shape:
+    - 128
+    - 144
+    - 160
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 495.5
+  mem_peaks_trial_mb:
+  - 506.9
+  geometry: denoiser
+  op: denoise
+  size: 128x144x160
+  recon_shape:
+  - 128
+  - 144
+  - 160
+  trials: 1
+  speedup: 1.0
+- n_devices: 1
+  min_ms: 2281.7821665666997
+  mean_ms: 2281.7821665666997
+  std_ms: 0.0
+  mem_mb: 755.7
+  gpu_health: []
+  throttled: false
+  is_sharded: false
+  n_shard_devices: 1
+  devices:
+  - cpu
+  fingerprint:
+    sum: 448.2963032729713
+    mean: 3.216862319044414e-05
+    l2norm: 3621.37475313509
+    min: -5.905233383178711
+    max: 5.175539970397949
+    samples:
+    - 1.0871771574020386
+    - -1.6180075407028198
+    - -0.3768441081047058
+    - -1.8027173280715942
+    - 0.6248023509979248
+    - 2.5526363849639893
+    - -0.21210724115371704
+    - 0.22053152322769165
+    - 0.3058359920978546
+    - 0.971784234046936
+    - -0.555781364440918
+    - 0.8914777636528015
+    shape:
+    - 225
+    - 241
+    - 257
+    dtype: float32
+    padding_zero:
+  platform: cpu
+  mem_peaks_warmup_mb:
+  - 752.1
+  mem_peaks_trial_mb:
+  - 755.7
+  geometry: denoiser
+  op: denoise
+  size: 225x241x257
+  recon_shape:
+  - 225
+  - 241
+  - 257
+  trials: 1
+  speedup: 1.0
+policy: {}
+auto_choice:
+  kind: auto_choice
+  skipped: 'cpu platform: the automatic choice is a CUDA path'
+gate:
+  result: fail
+  hard:
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|128x112x96|1
+    fingerprint sum: reldiff 1.31e-05 > rtol 1e-05 (Δ -329; 2.50464e+07 vs 2.50468e+07
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|128x112x96|1
+    fingerprint mean: reldiff 1.31e-05 > rtol 1e-05 (Δ -0.000415; 31.586 vs 31.5864
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|128x112x96|1
+    fingerprint l2norm: reldiff 1.26e-05 > rtol 1e-05 (Δ -0.359; 28440.1 vs 28440.5
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|129x113x97|1
+    fingerprint sum: reldiff 1.31e-05 > rtol 1e-05 (Δ -340; 2.59386e+07 vs 2.5939e+07
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|129x113x97|1
+    fingerprint mean: reldiff 1.31e-05 > rtol 1e-05 (Δ -0.000417; 31.8238 vs 31.8243
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|129x113x97|1
+    fingerprint l2norm: reldiff 1.26e-05 > rtol 1e-05 (Δ -0.365; 29049.7 vs 29050.1
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|200x208x160|1
+    fingerprint sum: reldiff 1.65e-05 > rtol 1e-05 (Δ -3.35e+03; 2.03788e+08 vs 2.03791e+08
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|200x208x160|1
+    fingerprint mean: reldiff 1.65e-05 > rtol 1e-05 (Δ -0.000812; 49.3427 vs 49.3435
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|200x208x160|1
+    fingerprint l2norm: reldiff 1.58e-05 > rtol 1e-05 (Δ -1.6; 101389 vs 101390 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|128x112x96|1
+    fingerprint sum: reldiff 8.90e-03 > rtol 1e-05 (Δ -4.29; 478.048 vs 482.34 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|128x112x96|1
+    fingerprint mean: reldiff 8.90e-03 > rtol 1e-05 (Δ -3.12e-06; 0.000347354 vs 0.000350472
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|128x112x96|1
+    fingerprint l2norm: reldiff 6.08e-03 > rtol 1e-05 (Δ -0.0582; 9.52799 vs 9.58623
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|129x113x97|1
+    fingerprint sum: reldiff 8.89e-03 > rtol 1e-05 (Δ -4.34; 483.559 vs 487.895 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|129x113x97|1
+    fingerprint mean: reldiff 8.89e-03 > rtol 1e-05 (Δ -3.07e-06; 0.000341987 vs 0.000345054
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|129x113x97|1
+    fingerprint l2norm: reldiff 6.07e-03 > rtol 1e-05 (Δ -0.0585; 9.58238 vs 9.64089
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|200x208x160|1
+    fingerprint sum: reldiff 9.88e-03 > rtol 1e-05 (Δ -9.51; 953.336 vs 962.849 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|200x208x160|1
+    fingerprint mean: reldiff 9.88e-03 > rtol 1e-05 (Δ -1.43e-06; 0.00014323 vs 0.000144659
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|200x208x160|1
+    fingerprint l2norm: reldiff 6.88e-03 > rtol 1e-05 (Δ -0.0925; 13.3646 vs 13.4571
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|128x112x96|1
+    fingerprint sum: reldiff 1.49e-05 > rtol 1e-05 (Δ -0.633; 42379.2 vs 42379.8 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|128x112x96|1
+    fingerprint mean: reldiff 1.49e-05 > rtol 1e-05 (Δ -4.6e-07; 0.0307931 vs 0.0307936
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|128x112x96|1
+    fingerprint l2norm: reldiff 1.31e-05 > rtol 1e-05 (Δ -0.0453; 3472.34 vs 3472.38
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|129x113x97|1
+    fingerprint sum: reldiff 2.89e-05 > rtol 1e-05 (Δ -0.75; 25963.4 vs 25964.2 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|129x113x97|1
+    fingerprint mean: reldiff 2.89e-05 > rtol 1e-05 (Δ -5.31e-07; 0.0183621 vs 0.0183626
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|129x113x97|1
+    fingerprint l2norm: reldiff 1.29e-05 > rtol 1e-05 (Δ -0.0459; 3548.94 vs 3548.99
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|200x208x160|1
+    fingerprint sum: reldiff 3.44e-05 > rtol 1e-05 (Δ -5.54; 161088 vs 161094 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|200x208x160|1
+    fingerprint mean: reldiff 3.44e-05 > rtol 1e-05 (Δ -8.33e-07; 0.024202 vs 0.0242028
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|200x208x160|1
+    fingerprint l2norm: reldiff 1.65e-05 > rtol 1e-05 (Δ -0.163; 9882 vs 9882.16 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|128x112x96|1
+    fingerprint sum: reldiff 1.08e-04 > rtol 0.0001 (Δ +1.19; 11032.9 vs 11031.7 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|128x112x96|1
+    fingerprint mean: reldiff 1.08e-04 > rtol 0.0001 (Δ +1.15e-06; 0.0106888 vs 0.0106876
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|128x112x96|1
+    fingerprint l2norm: reldiff 5.07e-03 > rtol 0.0001 (Δ +0.261; 51.7256 vs 51.4647
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|129x113x97|1
+    fingerprint sum: reldiff 1.04e-04 > rtol 0.0001 (Δ +1.17; 11235.5 vs 11234.4 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|129x113x97|1
+    fingerprint mean: reldiff 1.04e-04 > rtol 0.0001 (Δ +1.1e-06; 0.0105675 vs 0.0105664
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|129x113x97|1
+    fingerprint l2norm: reldiff 5.25e-03 > rtol 0.0001 (Δ +0.273; 52.2897 vs 52.0168
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|200x208x160|1
+    fingerprint l2norm: reldiff 9.88e-04 > rtol 0.0001 (Δ +0.0787; 79.7128 vs 79.6342
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|128x112x96|1
+    fingerprint l2norm: reldiff 1.84e-03 > rtol 0.0001 (Δ +0.046; 25.0209 vs 24.975
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|129x113x97|1
+    fingerprint l2norm: reldiff 2.03e-03 > rtol 0.0001 (Δ +0.051; 25.2562 vs 25.2052
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|200x208x160|1
+    fingerprint l2norm: reldiff 3.63e-04 > rtol 0.0001 (Δ +0.0148; 40.706 vs 40.6912
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x64x64|1
+    fingerprint sum: reldiff 9.95e-01 > rtol 1e-05 (Δ -0.0857; 0.000417137 vs 0.0861214
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x64x64|1
+    fingerprint mean: reldiff 9.95e-01 > rtol 1e-05 (Δ -1.39e-06; 6.78934e-09 vs 1.40172e-06
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x64x64|1
+    fingerprint l2norm: reldiff 9.70e-01 > rtol 1e-05 (Δ -0.00553; 0.000168705 vs
+    0.00569882 expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x65x65|1
+    fingerprint sum: reldiff 9.94e-01 > rtol 1e-05 (Δ -0.0859; 0.00048535 vs 0.0863881
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x65x65|1
+    fingerprint mean: reldiff 9.94e-01 > rtol 1e-05 (Δ -1.36e-06; 7.65838e-09 vs 1.36313e-06
+    expected)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x65x65|1
+    fingerprint l2norm: reldiff 9.70e-01 > rtol 1e-05 (Δ -0.00561; 0.000174227 vs
+    0.00578465 expected)'
+  soft:
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|128x112x96|1
+    6/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|129x113x97|1
+    7/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|back|200x208x160|1
+    8/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|128x112x96|1
+    12/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|129x113x97|1
+    12/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|direct_filter|200x208x160|1
+    12/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|128x112x96|1
+    4/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|129x113x97|1
+    5/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|forward|200x208x160|1
+    6/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|128x112x96|1
+    10/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|129x113x97|1
+    8/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] cone|vcd_nonconst|200x208x160|1
+    8/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] denoiser|denoise|128x144x160|1
+    improved: was failing, now ok'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] denoiser|denoise|225x241x257|1
+    improved: was failing, now ok'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|back|200x208x160|1
+    time 585.086 ms vs 442.965 ms expected (+142.12 ms, +32.1%)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|128x112x96|1
+    9/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|129x113x97|1
+    7/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] parallel|vcd_nonconst|200x208x160|1
+    8/12 fingerprint samples deviate (rtol 0.0001)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x64x64|1
+    12/12 fingerprint samples deviate (rtol 1e-05)'
+  - '[prior:regression_cpu_20261009T175626Z_235c82d3.yaml] translation|direct_filter|15x65x65|1
+    12/12 fingerprint samples deviate (rtol 1e-05)'
+  compared_to:
+  - prior:regression_cpu_20261009T175626Z_235c82d3.yaml

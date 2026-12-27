@@ -1,0 +1,109 @@
+Running pytest with multiple workers on all tests.
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/gbuzzard/.mbirtorch/regression/lib_greg_dev
+configfile: pyproject.toml
+plugins: xdist-3.8.0
+created: 8/8 workers
+8 workers [522 items]
+
+...................ssss....................s............................ [ 13%]
+...sssss...s...........................................ssssssss....sssss [ 27%]
+ssssssssssssssssssssssssssssss...sssssssssssssssssssssssssssssssssssssss [ 41%]
+ssssss.....ss..ss..ss..ss..ss..ss..ss..ss..ss..ss..ss..ss..ss..ss..ss... [ 55%]
+ss...................................................................... [ 68%]
+....ss..ss..ss..ss...ss..ss.........ss...ss.....ss..ss.................. [ 82%]
+..................s................ssssssssss........................... [ 96%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/test_device_policy.py: 14 warnings
+tests/test_demo_data.py: 14 warnings
+tests/test_exact_line_integrals.py: 14 warnings
+tests/test_adjoint.py: 14 warnings
+tests/test_hyper_sinogram.py: 14 warnings
+tests/test_recon_simple.py: 14 warnings
+tests/test_prox_map.py: 14 warnings
+tests/test_mace.py: 14 warnings
+  /Users/gbuzzard/miniforge3/envs/mbirtorch_regression/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_device_policy.py: 1 warning
+tests/test_recon_smoke.py: 2 warnings
+tests/test_mace4d.py: 16 warnings
+tests/test_sharding.py: 6 warnings
+  /Users/gbuzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/vcd_utils.py:153: UserWarning: 
+  The number of partition subsets is greater than the number of pixels in the region of reconstruction.  
+  Reducing the number of subsets to equal the number of indices.
+    warnings.warn('\nThe number of partition subsets is greater than the number of '
+
+tests/test_triton_multiaxis.py::test_multiaxis_forward_slice_tap_radius_covers_every_contributing_slice[edge]
+  /Users/gbuzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/multiaxis_parallel.py:210: UserWarning: One or more elevation angles exceed 45 degrees. This may degrade approximation quality.
+    warnings.warn("One or more elevation angles exceed 45 degrees. "
+
+tests/test_vcd_sinograms.py::test_projections_accept_the_order_of_the_kernels[cone-136-160-None-cpu]
+tests/test_vcd_sinograms.py::test_projections_accept_the_order_of_the_kernels[cone-136-160-None-two cpu shards]
+tests/test_vcd_sinograms.py::test_projections_accept_the_order_of_the_kernels[cone-136-160-4-cpu]
+tests/test_vcd_sinograms.py::test_projections_accept_the_order_of_the_kernels[cone-136-160-4-two cpu shards]
+tests/test_vcd_sinograms.py::test_vcd_keeps_the_usual_order_for_few_detector_rows[cone-113-False]
+tests/test_vcd_sinograms.py::test_vcd_keeps_the_usual_order_for_few_detector_rows[cone-128-True]
+tests/test_vcd_sinograms.py::test_vcd_keeps_the_usual_order_for_few_detector_rows[cone-1008-True]
+  /Users/gbuzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/cone_beam.py:525: UserWarning: Cone angle is more than 45 degrees.  This will likely produce recon artifacts.
+    warnings.warn('Cone angle is more than 45 degrees.  This will likely '
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_cone_thick_slices.py:98: the Triton cone kernels need a CUDA device
+SKIPPED [1] tests/test_cone_thick_slices.py:111: the Triton cone kernels need a CUDA device
+SKIPPED [1] tests/test_cone_thick_slices.py:120: the Triton cone kernels need a CUDA device
+SKIPPED [1] tests/test_hsnt_solvers.py:161: needs CUDA
+SKIPPED [2] tests/test_kernels_sharded.py:125: the kernel-times-sharding gate needs at least two CUDA devices
+SKIPPED [3] tests/test_kernels_sharded.py:162: the kernel-times-sharding gate needs at least two CUDA devices
+SKIPPED [1] tests/test_hsnt_device.py:165: needs a GPU
+SKIPPED [2] tests/test_triton_cone.py:211: the hand-written Triton kernels need a CUDA device
+SKIPPED [6] tests/test_triton_cone.py:235: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_cone.py:269: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_cone.py:289: the hand-written Triton kernels need a CUDA device
+SKIPPED [3] tests/test_triton_cone.py:307: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_cone.py:329: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_cone.py:357: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_cone.py:375: the hand-written Triton kernels need a CUDA device
+SKIPPED [6] tests/test_triton_multiaxis.py:170: the hand-written Triton kernels need a CUDA device
+SKIPPED [4] tests/test_triton_multiaxis.py:196: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_multiaxis.py:277: the hand-written Triton kernels need a CUDA device
+SKIPPED [6] tests/test_triton_multiaxis.py:303: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_multiaxis.py:315: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_multiaxis.py:336: the hand-written Triton kernels need a CUDA device
+SKIPPED [7] tests/test_triton_multiaxis.py:451: the hand-written Triton kernels need a CUDA device
+SKIPPED [3] tests/test_triton_multiaxis.py:473: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_multiaxis.py:494: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_multiaxis.py:519: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_multiaxis.py:553: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_multiaxis.py:601: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_multiaxis.py:651: the hand-written Triton kernels need a CUDA device
+SKIPPED [4] tests/test_triton_parallel.py:116: the hand-written Triton kernels need a CUDA device
+SKIPPED [4] tests/test_triton_parallel.py:138: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_parallel.py:203: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_parallel.py:222: the hand-written Triton kernels need a CUDA device
+SKIPPED [3] tests/test_triton_parallel.py:246: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_parallel.py:268: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_parallel.py:300: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_parallel.py:329: the hand-written Triton kernels need a CUDA device
+SKIPPED [4] tests/test_triton_parallel.py:360: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_parallel.py:382: the hand-written Triton kernels need a CUDA device
+SKIPPED [2] tests/test_triton_parallel.py:404: the hand-written Triton kernels need a CUDA device
+SKIPPED [3] tests/test_triton_parallel.py:429: the hand-written Triton kernels need a CUDA device
+SKIPPED [16] tests/test_vcd_sinograms.py:122: needs a CUDA device
+SKIPPED [16] tests/test_vcd_sinograms.py:122: needs two CUDA devices
+SKIPPED [6] tests/test_vcd_sinograms.py:325: needs a CUDA device
+SKIPPED [6] tests/test_vcd_sinograms.py:325: needs two CUDA devices
+SKIPPED [2] tests/test_vcd_sinograms.py:369: needs a CUDA device
+SKIPPED [2] tests/test_vcd_sinograms.py:369: needs two CUDA devices
+SKIPPED [1] tests/test_vcd_sinograms.py:398: needs a CUDA device
+SKIPPED [1] tests/test_vcd_sinograms.py:398: needs two CUDA devices
+SKIPPED [1] tests/test_vcd_sinograms.py:423: needs a CUDA device
+SKIPPED [1] tests/test_vcd_sinograms.py:423: needs two CUDA devices
+SKIPPED [1] tests/test_sharding.py:76: needs a CUDA device
+SKIPPED [4] tests/test_triton_cone.py:95: the hand-written Triton kernels need a CUDA device
+SKIPPED [5] tests/test_triton_cone.py:118: the hand-written Triton kernels need a CUDA device
+SKIPPED [1] tests/test_triton_cone.py:188: the hand-written Triton kernels need a CUDA device
+========== 360 passed, 162 skipped, 145 warnings in 162.46s (0:02:42) ==========
