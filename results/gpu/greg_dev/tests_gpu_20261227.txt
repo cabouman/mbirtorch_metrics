@@ -5,27 +5,28 @@ rootdir: /home/buzzard/.mbirtorch/regression/lib_greg_dev
 configfile: pyproject.toml
 plugins: xdist-3.9.0
 created: 4/4 workers
-4 workers [522 items]
+4 workers [601 items]
 
-........................................................................ [ 13%]
-........................................................................ [ 27%]
-........................................................................ [ 41%]
-........................................................................ [ 55%]
-........................................................................ [ 68%]
-........................................................................ [ 82%]
-........................................................................ [ 96%]
-..................                                                       [100%]
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 71%]
+........................................................................ [ 83%]
+........................................................................ [ 95%]
+.........................                                                [100%]
 =============================== warnings summary ===============================
 tests/test_cone_thick_slices.py: 1 warning
-tests/test_triton_cone.py: 3 warnings
+tests/test_triton_cone.py: 9 warnings
 tests/test_vcd_sinograms.py: 11 warnings
   /home/buzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/cone_beam.py:525: UserWarning: Cone angle is more than 45 degrees.  This will likely produce recon artifacts.
     warnings.warn('Cone angle is more than 45 degrees.  This will likely '
 
-tests/test_device_policy.py: 1 warning
 tests/test_recon_smoke.py: 2 warnings
-tests/test_mace4d.py: 15 warnings
 tests/test_sharding.py: 6 warnings
+tests/test_mace4d.py: 16 warnings
+tests/test_device_policy.py: 1 warning
   /home/buzzard/.mbirtorch/regression/lib_greg_dev/mbirtorch/vcd_utils.py:153: UserWarning: 
   The number of partition subsets is greater than the number of pixels in the region of reconstruction.  
   Reducing the number of subsets to equal the number of indices.
@@ -37,4 +38,4 @@ tests/test_triton_multiaxis.py::test_multiaxis_forward_kernel_parity[edge]
     warnings.warn("One or more elevation angles exceed 45 degrees. "
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 522 passed, 41 warnings in 151.70s (0:02:31) =================
+================= 601 passed, 48 warnings in 154.25s (0:02:34) =================
