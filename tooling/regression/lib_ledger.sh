@@ -33,11 +33,22 @@ ledger_runs_on() { ledger_versions_in_state "$1" validated | head -1; }   # newe
 
 ledger_newest() { ledger_latest_lines "$1" | awk '{print $1}' | _ledger_vsort_desc | head -1; }
 
+ledger_run_file() {       # $1=file $2=version -> the run file that its latest line names, or ""
+  ledger_latest_lines "$1" | awk -v v="$2" '$1==v' \
+    | grep -oE 'regression_[a-z]+_[0-9TZ]+_[0-9a-f]+(_g[0-9]+)?\.yaml' | head -1
+}
+
+ledger_write() {    # $1=file $2=version $3=state $4...=evidence
+  # Writes a line in every case.  The canary uses it for new evidence about a version that stays a
+  # candidate.
+  local f="$1" v="$2" s="$3"; shift 3
+  mkdir -p "$(dirname "$f")"
+  printf '%s %s %s %s\n' "$v" "$s" "$(date +%F)" "$*" >> "$f"
+}
+
 ledger_append() {   # $1=file $2=version $3=state $4...=evidence
   # Idempotent per (version, state): returns 0 when a line was written, 1 when the latest line
   # for that version already carries the state (so a retried night does not repeat itself).
-  local f="$1" v="$2" s="$3"; shift 3
-  [ "$(ledger_state "$f" "$v")" = "$s" ] && return 1
-  mkdir -p "$(dirname "$f")"
-  printf '%s %s %s %s\n' "$v" "$s" "$(date +%F)" "$*" >> "$f"
+  [ "$(ledger_state "$1" "$2")" = "$3" ] && return 1
+  ledger_write "$@"
 }

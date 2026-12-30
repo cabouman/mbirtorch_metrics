@@ -139,16 +139,27 @@ The canary is the measuring half, ON since 2026-09-03 on the platforms in `DEP_C
   wrapper upgrades the env, confirms the installed torch is the release, writes `candidate`, and
   measures the canary branch under it BEFORE the branch loop: the tip when it did not move
   (`torch-step`), the previous tip when it did (the loop then measures the new tip as
-  `code-step`).  That run, with the test suite, decides: `validated` when the gate passed with no
-  performance warning, no abort, and green tests; `rejected` otherwise
-  (`DEP_CANARY_WARN_IS_REJECT=1` — a time, speedup or memory WARN against the prior rejects,
-  because the jax 0.10.2 precedent was a pure time regression; "new cell, no baseline" and
-  "gained sharding" notes are informational and never reject).  Rejection restores
-  the ledger's torch, sets the verdict run aside under `results/<plat>/<branch>/rejected/` (out
-  of the prior-selection and dashboard globs), and untags the night, so nothing else is measured
-  under an unvalidated torch.  A clone or install failure is no outcome: the candidate line stays
-  and tomorrow retries.  A PyPI release the pinned index does not serve is `unavailable`, retried
-  nightly, and a reminder that `TORCH_INDEX_URL_<plat>` may need to move.
+  `code-step`).  That run, with the test suite, decides:
+  - **At once.**  Failing tests, an abort, a wrong result, or any other hard gate line except
+    memory gives `rejected`.
+  - **On two nights.**  A warning about time or memory can come from normal variation between runs.
+    The version stays a `candidate`, the ledger's evidence names the run and the warnings, and the
+    next night measures the version again.  The same warning for the same test then gives
+    `rejected`.  Other warnings start a new first night.
+  - **Never.**  A warning about speedup does not reject, because a test that became faster on one
+    GPU also lowers the speedup.  Notes such as "new cell, no baseline" do not reject either.
+  - A run with none of these gives `validated`.  `DEP_CANARY_WARN_IS_REJECT=0` also validates a
+    version with warnings about time or memory.
+
+  Every outcome except `validated` restores the ledger's torch and untags the night, so nothing
+  else is measured under an unvalidated torch.  It also moves the verdict run out of the reach of
+  the gate and the dashboard: to `results/<plat>/<branch>/rejected/` after a rejection, and to
+  `unconfirmed/` after a first night.  A clone or install failure is no outcome: the candidate line
+  stays and tomorrow retries.  A PyPI release the pinned index does not serve is `unavailable`,
+  retried nightly, and a reminder that `TORCH_INDEX_URL_<plat>` may need to move.
+- **After a change of the test sizes** the canary branch's newest run lacks the new tests, so they
+  could not judge a new release.  The nightly then measures the branch under the ledger's torch
+  first, and the release waits for the next night.
 - **A CUDA build change** is a move of `TORCH_INDEX_URL_<plat>` to another build (`cu130` to
   `cu132`, say).  The next night sees that the installed torch's local label differs from the
   index's last path part, reinstalls the ledger's torch version as the new build, and measures the
@@ -159,10 +170,10 @@ The canary is the measuring half, ON since 2026-09-03 on the platforms in `DEP_C
   way.  `state/<plat>/build_pending` keeps the step until it has an outcome, so a night whose
   clone or install failed retries it.  A failed reinstall leaves the env on the old build, and it
   is mailed and retried each night.
-- **Mail**: any new `rejected` or `unavailable` line, or a validation with a WARN, forces the
-  notify mail with the gate lines.  A rejection is overridden by editing the ledger line to
-  `validated` (the next start re-pins the env); a rejected version is re-tested by changing its
-  line to `candidate`.
+- **Mail**: any new `rejected` or `unavailable` line, a first night with warnings, or a validation
+  with a WARN, forces the notify mail with the gate lines.  A rejection is overridden by editing
+  the ledger line to `validated` (the next start re-pins the env); a rejected version is re-tested
+  by changing its line to `candidate`.
 - **Run files** made under a new dependency set carry `_gNNNN`; the engine compares such a run
   with the same commit's previous run, so the change is torch's alone.  Every
   `DEP_FULL_REFRESH_DAYS` days every other dependency is eager-upgraded with torch held at the
