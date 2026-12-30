@@ -70,6 +70,9 @@ def main():
     )
     if SIZES is not None:
         overrides["sizes"] = SIZES
+        # The engine has its own list of GPU sizes for parallel, and that list would replace SIZES.
+        overrides["geom_sizes"] = {geometry: sizes for geometry, sizes in pt.Config().geom_sizes.items()
+                                   if geometry != "parallel"}
     config = pt.Config(**overrides)
     print("=" * 72)
     print("  performance_tracking — MANUAL local run (current environment)")

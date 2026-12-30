@@ -101,6 +101,28 @@ def test_empty_prior_does_not_crash():
     assert res in ("warn", "pass"), f"empty prior should degrade gracefully, got {res}"
 
 
+def _time_warning(platform_key, n_devices, before_ms, after_ms):
+    """True when the gate warns about a test whose time changes from before_ms to after_ms."""
+    config = pt.Config()
+    pt.apply_time_limits(config, platform_key)
+    def run(ms):
+        return {"platform": platform_key, "cells": [{**_cell(883.4), "n_devices": n_devices, "min_ms": ms}]}
+    return any(" time " in line for line in pt.gate_run(run(after_ms), [("prior", run(before_ms))], config)["soft"])
+
+
+def test_time_limits():
+    # On one GPU a test counts from 50 ms, and on several GPUs from 300 ms.  The limit is 15%.
+    assert _time_warning("gpu", 1, 60, 72)
+    assert not _time_warning("gpu", 1, 60, 66)
+    assert not _time_warning("gpu", 1, 30, 45)
+    assert _time_warning("gpu", 4, 320, 380)
+    assert not _time_warning("gpu", 4, 150, 290)
+    # On the CPU a test counts from 100 ms, and the limit is 25%.
+    assert _time_warning("cpu", 1, 200, 260)
+    assert not _time_warning("cpu", 1, 200, 240)
+    assert not _time_warning("cpu", 1, 60, 90)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:

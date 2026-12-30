@@ -860,12 +860,14 @@ function renderDetail() {
                    tests: "Failing tests", cells: "Failed configs" };
   const pct = (v) => v == null ? "?" : v + "%";
   // The drill-down covers BOTH platforms (matching the tiles).  Gate/correctness get a one-time
-  // threshold explanation since the thresholds are identical across platforms.
+  // threshold explanation.  Only the limit on time differs between the platforms.
   let intro = "";
   const anyRun = M.platforms.map(runOnPlat).find(Boolean);
   const gc = (anyRun && anyRun.gate_config) || {};
   if (ui_state.openTile === "gate") {
-    intro = `<p>Each run is compared per config + metric against its reference run(s).  This panel shows <b>performance</b> regressions — correctness has its own tile. <b>Hard:</b> structural change, ok→fail, expected-but-absent, GPU peak-memory &gt;${pct(gc.mem_hard_pct)}. <b>Soft:</b> speedup drop &gt;${pct(gc.speedup_warn_pct)}, time &gt;${pct(gc.time_soft_pct)}, CPU memory, sweep add/drop.</p>`;
+    const timeLimits = M.platforms.map((p) => [p, runOnPlat(p)]).filter(([, r]) => r && r.gate_config)
+      .map(([p, r]) => `&gt;${pct(r.gate_config.time_soft_pct)} on ${p.toUpperCase()}`).join(" and ");
+    intro = `<p>Each run is compared per config + metric against its reference run(s).  This panel shows <b>performance</b> regressions — correctness has its own tile. <b>Hard:</b> structural change, ok→fail, expected-but-absent, GPU peak-memory &gt;${pct(gc.mem_hard_pct)}. <b>Soft:</b> speedup drop &gt;${pct(gc.speedup_warn_pct)}, time ${timeLimits}, CPU memory, sweep add/drop.</p>`;
   } else if (ui_state.openTile === "correctness") {
     const ct = M.corr_tol || {};
     intro = `<p>Correctness compares the recon <b>fingerprint</b> against four references — the <b>prior run</b> on this branch, the latest <b>main</b>, <b>single-device n=1</b> within the same run, and the <b>other platform</b> (CPU↔GPU) at the same commit. Flags a float64 {sum, mean, l2norm} relative change beyond ${ct.single ?? "?"} (single-shot) / ${ct.iter ?? "?"} (iterated VCD) / ${ct.xdev ?? "?"} (cross-device) / ${ct.xplat ?? "?"} (cross-platform), or a shape/dtype change.${M.cleared_through ? " Divergences on commits dated ≤ " + M.cleared_through + " are acknowledged." : ""}</p>`;

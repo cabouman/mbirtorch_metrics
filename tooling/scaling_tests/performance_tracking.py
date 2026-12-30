@@ -70,6 +70,22 @@ if _HERE not in sys.path:
 import scaling_common as sc                # noqa: E402  torch-free at module level
 
 
+# ── Limits on time ────────────────────────────────────────────────────────────
+# The limits on time for each platform.  run() copies them into the Config fields of the same names.
+#
+# GPU: these values come from comparisons of runs that had the same mbirtorch commit and the same
+# torch (13 commits, through 2026-12-29).  On one GPU, tests of 50 to 150 ms differed by 0.7% in the
+# median and by 11% at most.  On four GPUs, tests between 50 ms and 1 s differed by up to about 45 ms,
+# and this difference hardly depended on the length of the test.  45 ms is 15% of 300 ms.
+#
+# CPU: two runs of one commit on the Mac differ by more than 25% in some tests, so the limits there
+# are wider.
+TIME_LIMITS = {
+    "gpu": {"time_soft_pct": 15.0, "time_gate_min_ms": 50.0, "time_gate_min_ms_multi": 300.0},
+    "cpu": {"time_soft_pct": 25.0, "time_gate_min_ms": 100.0, "time_gate_min_ms_multi": 100.0},
+}
+
+
 # ── Run configuration ─────────────────────────────────────────────────────────
 # The Config defaults encode the NIGHTLY sweep; the manual launcher and main() override a
 # subset.  A worker reconstructs this from the temp YAML the orchestrator writes; from_dict
@@ -106,8 +122,8 @@ class Config:
         "cpu": [(128, 112, 96), (129, 113, 97), (200, 208, 160)],
         "gpu": [(200, 208, 160), (512, 448, 384), (513, 449, 385), (1024, 1008, 992)],
     })
-    # Per-geometry size OVERRIDES (else `sizes[plat]` is used).  All three tables below are the
-    # mbirjax engine's, so the rows sit at coordinates the two backends share.
+    # Per-geometry size OVERRIDES (else `sizes[plat]` is used).  The tables began as the mbirjax
+    # engine's, so most rows sit at coordinates the two backends share.
     #
     # multiaxis_parallel tops out at 512 on GPU: it is a projector-and-filter baseline, not a
     # capacity probe.  translation's tuple is (n_views, n_det_rows, n_det_channels) with n_views
@@ -115,6 +131,15 @@ class Config:
     # the IMAGE shape (rows, cols, slices) rather than a sinogram.  The first GPU entry of each
     # table mirrors the largest CPU entry, which is the shared cell the cross-platform check needs.
     geom_sizes: dict = field(default_factory=lambda: {
+        "parallel": {
+            # The last entry has twice as many views as the 1024 entry, so that the projections on
+            # four GPUs take longer than the shortest time that is compared (see TIME_LIMITS).  The
+            # 1024 entry stays, because mbirtorch's dev_scripts/update_gpu_speeds.py fits its run
+            # times to every size in the record book, and a size that is no longer measured would
+            # keep an old time there.
+            "gpu": [(200, 208, 160), (512, 448, 384), (513, 449, 385), (1024, 1008, 992),
+                    (2048, 1008, 992)],
+        },
         "multiaxis_parallel": {
             "cpu": [(96, 80, 64), (128, 112, 96), (129, 113, 97)],
             # The 1024 entry exists so the projectors stay above the timing floor even at n=4.
@@ -127,11 +152,11 @@ class Config:
             "cpu": [(15, 64, 64), (15, 65, 65)],
             # Three GPU entries with three different jobs.  (15, 65, 65) is the shared cell the
             # cross-platform correctness check needs.  (15, 257, 257) is the non-dividing shape that
-            # exercises padding.  (15, 2048, 2048) is the timing cell, and it is the only one big
+            # exercises padding.  (15, 3584, 3584) is the timing cell, and it is the only one big
             # enough to time: at 40 recon rows every translation op ran under 3 ms, which is pure
-            # noise.  With TRANSLATION_RECON_ROWS below it measures forward 299 ms and back 471 ms
-            # at n=1, and stays above 100 ms at n=2 and n=4.
-            "gpu": [(15, 65, 65), (15, 257, 257), (15, 2048, 2048)],
+            # noise.  Its detector was 2048 x 2048 until 2026-12, and the forward projection then
+            # took only 149 ms on four GPUs.
+            "gpu": [(15, 65, 65), (15, 257, 257), (15, 3584, 3584)],
         },
         "denoiser": {
             "cpu": [(128, 144, 160), (225, 241, 257)],
@@ -139,7 +164,7 @@ class Config:
         },
     })
     # Sizes where every op runs trials=1 (capacity/memory check, not a timing ruler).
-    single_trial_sizes: list = field(default_factory=lambda: ["1024x1008x992"])
+    single_trial_sizes: list = field(default_factory=lambda: ["1024x1008x992", "2048x1008x992"])
 
     # vcd
     vcd_iterations: int = 3
@@ -196,15 +221,14 @@ class Config:
     mem_hard_pct: float = 8.0       # memory growth threshold (%); HARD on GPU, soft on CPU
     mem_gate_window: int = 1        # rolling-MIN window (runs) for the memory gate; see build_config
     speedup_warn_pct: float = 15.0  # speedup-ratio drop WARN threshold (%); soft on all platforms
-    time_soft_pct: float = 25.0     # absolute-time WARN threshold (%)
-    # Below this duration a cell's timing is recorded but NOT gated.  Measured from two runs of
-    # one commit on the same node class (b8bbd8a0, 2026-08-21 against 2026-08-24): the run-to-run
-    # spread is 4.6% median and 12.4% worst below 10 ms, 3.4% median and 55.6% worst from 10 to
-    # 100 ms, then 1.1% median above 100 ms and 0.5% above 1 s.  The knee is sharp at 100 ms, and
-    # the worst sub-floor excursion is twice the 25% soft threshold, so small cells would warn on
-    # noise alone.  Memory and the correctness fingerprint keep gating at every size, because both
-    # are deterministic; a repeat ablation read 0.000% spread on the memory counter.
-    time_gate_min_ms: float = 100.0
+    # The three limits on time.  None means the platform's value in TIME_LIMITS.
+    time_soft_pct: float = None           # absolute-time WARN threshold (%)
+    # Below these durations a cell's timing is recorded but NOT gated.  The first applies to cells on
+    # one device and the second to cells on several devices.  Memory and the correctness fingerprint
+    # keep gating at every size, because both are deterministic; a repeat ablation read 0.000% spread
+    # on the memory counter.
+    time_gate_min_ms: float = None
+    time_gate_min_ms_multi: float = None
     fp_rtol_single: float = 1e-5    # fingerprint robust-aggregate rel tol (single-shot ops)
     fp_rtol_iter: float = 1e-4      # ... for the iterated vcd and denoise
     k_sample_tol: int = 1           # allowed deviating fingerprint samples before a soft flag
@@ -240,13 +264,13 @@ CONE_RECON_SHAPE_PINS = {
 # from 32 ms to 106 ms while peak memory FELL slightly, from 3.67 GB to 3.35 GB.  Detector size
 # buys work too but costs memory in proportion.
 #
-# The timing cell therefore grows both, to 320 rows at a 2048 detector.  That keeps the object a
-# slab, 6.4 to 1, which is the shape translation tomography is for, while reaching 299 ms forward
-# and 471 ms back at n=1.  Peak memory is 18.1 GB, below the 23.0 GB the largest cone cell already
-# uses.  The small cells keep 40 rows, so the shared cross-platform cell and the CPU cells do not
-# move.
+# The timing cell therefore grows both, to 320 rows at a 3584 detector.  That keeps the object a
+# slab, 11 to 1, which is the shape translation tomography is for.  A 2048 detector gave 149 ms
+# forward on four GPUs and a peak of 15.6 GB back on one.  The 3584 detector has 3.1 times as many
+# pixels, so the estimates are 320 to 460 ms and 48 GB.  The small cells keep 40 rows, so the shared
+# cross-platform cell and the CPU cells do not move.
 TRANSLATION_RECON_ROWS = {
-    (15, 2048, 2048): 320,
+    (15, 3584, 3584): 320,
 }
 
 # Sizes that sweep MULTIPLE device counts (when REG_DEVICE_COUNTS asks for them).
@@ -259,10 +283,10 @@ TRANSLATION_RECON_ROWS = {
 # does not.  It does get SLOWER with more devices, reading 278 ms, 693 ms and 1243 ms at n=1, n=2
 # and n=4 for the 512 cell, which is worth recording rather than hiding.
 MULTI_DEVICE_CELLS = {
-    "parallel":           {"512x448x384", "1024x1008x992"},
+    "parallel":           {"512x448x384", "1024x1008x992", "2048x1008x992"},
     "cone":               {"512x448x384", "1024x1008x992"},
     "multiaxis_parallel": {"512x448x384", "513x449x385", "1024x1008x992"},
-    "translation":        {"15x2048x2048"},
+    "translation":        {"15x3584x3584"},
     "denoiser":           {"512x448x384", "1024x1008x992"},
 }
 
@@ -271,6 +295,13 @@ def cell_device_counts(geometry, size_label, device_counts):
     if size_label in MULTI_DEVICE_CELLS.get(geometry, ()):
         return list(device_counts)
     return [1]
+
+
+def apply_time_limits(config, platform_key):
+    """Set each limit on time that is None in ``config`` to the platform's value in TIME_LIMITS."""
+    for name, value in TIME_LIMITS[platform_key].items():
+        if getattr(config, name) is None:
+            setattr(config, name, value)
 
 
 def build_config(platform_key, out_dir, date, run_tag, lib_root, device_counts, gate):
@@ -1073,14 +1104,16 @@ def _gate_metrics(key, t, r, lab, plat, config, hard, soft):
     max_memory_allocated are ~deterministic, and memory is what catches the gather-bug class —
     memory that fails to shard.  Where mem_mb is whole-process RSS (coarse) it is SOFT.
     Speedup and absolute time are SOFT on every platform, because both derive from timings, which
-    are noisy even on GPU.  Below ``Config.time_gate_min_ms`` they are not gated at all, because
-    the run-to-run spread there exceeds the threshold they would be tested against; see that
-    field for the measurement.  Memory and the fingerprint still gate at every size.  Every delta
+    are noisy even on GPU.  Below ``Config.time_gate_min_ms`` on one device, or
+    ``Config.time_gate_min_ms_multi`` on several, they are not gated at all, because the run-to-run
+    spread there exceeds the threshold they would be tested against; see TIME_LIMITS for the
+    measurement.  Memory and the fingerprint still gate at every size.  Every delta
     shows the value vs expected with BOTH the absolute and the percentage difference."""
     pre = f"[{lab}] {key} "
     # The timing floor uses the LARGER of the two runs, so a cell that grows out of the noise, for
     # example from 50 ms to 500 ms, is still caught.  Only a cell small in BOTH runs is exempt.
-    floor = float(getattr(config, "time_gate_min_ms", 0.0) or 0.0)
+    floor_name = "time_gate_min_ms_multi" if t["n_devices"] > 1 else "time_gate_min_ms"
+    floor = float(getattr(config, floor_name, 0.0) or 0.0)
     _times = [x for x in (r.get("min_ms"), t.get("min_ms")) if x]
     time_is_gated = (not floor) or (max(_times) >= floor if _times else True)
     # memory — HARD where mem_mb is a device peak, SOFT (coarse RSS) elsewhere.
@@ -1330,6 +1363,7 @@ def run(config, platform_key):
     # Second half of the platform guard.  assert_platform (in each worker) checks the declared
     # key against the hardware; this checks it against the directory the run will be filed in.
     _assert_platform_matches_out_dir(platform_key, config.out_dir)
+    apply_time_limits(config, platform_key)
     os.makedirs(config.out_dir, exist_ok=True)
     worker_env = {"PYTHONPATH": os.pathsep.join(
         [p for p in (config.lib_root, os.environ.get("PYTHONPATH")) if p])}

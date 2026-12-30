@@ -544,6 +544,19 @@ if [ "$CANARY_ON" = "1" ] && [ -f "$HERE/check_torch_release.py" ]; then
     if [ "$BUILD_STEP" = "1" ]; then log "dep-canary: torch $CANDIDATE waits until the build change is measured."
     else NEW_TORCH=1; fi
   fi
+  # A new torch is judged against the canary branch's newest run.  After a change of the test sizes,
+  # that run lacks the new tests.  Tonight then measures the branch under the ledger's torch, and the
+  # new torch waits for the next night.  The loop measures the branch when its tip moved, and the
+  # full refresh does so otherwise.
+  if [ "$NEW_TORCH" = "1" ]; then
+    _missing="$(python "$HERE/canary_checks.py" baseline "$RES/${CANARY//\//_}" "$PLAT")" \
+      || log "dep-canary: WARN could not check the tests of the newest run of $CANARY."
+    if [ -n "$_missing" ]; then
+      NEW_TORCH=0
+      log "dep-canary: torch $CANDIDATE waits, because the newest run of $CANARY lacks tests of the present sweep: $(echo $_missing)."
+      case " ${CHANGED_BR[*]+"${CHANGED_BR[*]}"} " in *" $CANARY "*) ;; *) FULL_REFRESH=1 ;; esac
+    fi
+  fi
   _last="$(cat "$STATE/last_full_refresh" 2>/dev/null || echo 0)"
   _now="$(date +%s)"
   _days="${DEP_FULL_REFRESH_DAYS:-14}"
@@ -654,7 +667,8 @@ measure_commit() {   # $1=branch $2=sha $3=outdir $4=dep_gen $5=reason $6=upgrad
   MC_WARN_PERF=0
   if grep -aE '^[[:space:]]*warn[[:space:]]' "$_elog" 2>/dev/null | grep -avE 'new cell|no baseline|gained sharding|gained banding' \
        | grep -qaE '[[:space:]](time|speedup|mem)[[:space:]]'; then MC_WARN_PERF=1; fi
-  MC_RUN="$(ls -t "$_out"/regression_${PLAT}_*.yaml 2>/dev/null | grep -v '_table\.yaml$' | head -1 || true)"
+  # The run file, from the engine's own output.  It stays empty when the engine wrote none.
+  MC_RUN="$(sed -n 's/^Output written to: //p' "$_elog" 2>/dev/null | tail -1)"
   rm -rf "$_wt"; return "$_rc"
 }
 
@@ -683,16 +697,28 @@ canary_run_suite() {
 # ── dep-canary: the verdict run, BEFORE the branch loop ─────────────────────────────────────
 # One measurement of the canary branch under the candidate torch decides.  With an unmoved tip it
 # IS the tip under the new torch (torch-step); with a moved tip it is the PREVIOUS tip, so the
-# dependency is isolated and the loop below measures the new tip as the code step.  Rejection (or
-# no outcome) restores the ledger's torch, sets the verdict run aside, and untags the night, so no
-# other branch is ever measured under a torch the ledger does not hold as validated.
+# dependency is isolated and the loop below measures the new tip as the code step.
+#
+# Failing tests, a crash, a wrong result or a lost sharded path rejects the torch version at once.  A
+# warning about time or memory does not, because one run in unchanged conditions can give one.  The
+# version then stays a candidate: the ledger line names the run, and the run is set aside under
+# unconfirmed/.  The next night measures the version again, and it is rejected when the same test
+# gives the same warning again.  Other warnings start a new first night.  A warning about speedup
+# never rejects.
+#
+# Every outcome except a validation restores the ledger's torch, sets the verdict run aside, and
+# untags the night, so no other branch is ever measured under a torch the ledger does not hold as
+# validated.
 CANARY_ELOG="$WORK_DIR/canary_engine.log"
 if [ "$TORCH_EFFECTIVE" = "1" ] && [ "${REG_SMOKE:-0}" != "1" ]; then
   _sha="$CANARY_TIP"; _reason="torch-step"
   [ "$RAN_TORCH_STEP" = "1" ] && _sha="$CANARY_PREV"
-  log "dep-canary: verdict run — $CANARY @ ${_sha:0:8} under torch $CANDIDATE ($_reason, gen $DEP_GEN)."
+  # The run of the first night, when the ledger's line for this candidate names one.
+  _first="$RES/${CANARY//\//_}/unconfirmed/$(ledger_run_file "$LEDGER" "$CANDIDATE")"
+  [ -f "$_first" ] || _first=""
+  log "dep-canary: verdict run — $CANARY @ ${_sha:0:8} under torch $CANDIDATE ($_reason, gen $DEP_GEN${_first:+; second night after $(basename "$_first")})."
   _rc=0; measure_commit "$CANARY" "$_sha" "$RES/${CANARY//\//_}" "$DEP_GEN" "$_reason" none 1 "$CANARY_ELOG" || _rc=$?
-  _inst="$(reg_installed_torch)"; _why=""; _outcome=1
+  _inst="$(reg_installed_torch)"; _why=""; _outcome=1; _warned=""; _repeated=""
   if [ -z "$MC_ENGINE_RC" ]; then
     _outcome=0
     log "dep-canary: NO OUTCOME (setup rc=$_rc: clone or install failed) — the candidate line stays and tomorrow retries."
@@ -700,40 +726,61 @@ if [ "$TORCH_EFFECTIVE" = "1" ] && [ "${REG_SMOKE:-0}" != "1" ]; then
     _why="measured under torch ${_inst:-none}, not $CANDIDATE (the branch's own pyproject holds torch back)"
   else
     [ "$MC_ABORTED" = "1" ] && _why="engine aborted"
-    [ "$MC_ENGINE_RC" = "1" ] && _why="${_why:+$_why; }hard gate FAIL"
     [ "$MC_ENGINE_RC" -ge 2 ] 2>/dev/null && _why="${_why:+$_why; }engine rc=$MC_ENGINE_RC"
     [ "$MC_TESTS_OK" = "0" ] && _why="${_why:+$_why; }tests failed"
-    [ "$MC_WARN_PERF" = "1" ] && [ "${DEP_CANARY_WARN_IS_REJECT:-1}" = "1" ] && _why="${_why:+$_why; }gate WARN on time/speedup/memory"
+    if [ ! -f "$MC_RUN" ]; then
+      [ "$MC_ENGINE_RC" = "1" ] && _why="${_why:+$_why; }the engine stopped without a run file"
+    elif _found="$(python "$HERE/canary_checks.py" warnings "$MC_RUN" ${_first:+"$_first"})"; then
+      printf '%s\n' "$_found" | grep -q '^reject ' && _why="${_why:+$_why; }hard gate FAIL"
+      if [ "${DEP_CANARY_WARN_IS_REJECT:-1}" = "1" ]; then
+        _warned="$(printf '%s\n' "$_found" | awk '$1=="warning" || $1=="repeated" {printf "%s%s %s", s, $2, $3; s=", "}')"
+        _repeated="$(printf '%s\n' "$_found" | awk '$1=="repeated" {printf "%s%s %s", s, $2, $3; s=", "}')"
+        [ -n "$_repeated" ] && _why="${_why:+$_why; }the same warnings on two nights: $_repeated"
+      fi
+    else
+      _why="${_why:+$_why; }the gate of $(basename "$MC_RUN") could not be read"
+    fi
   fi
-  _ev="$(basename "${MC_RUN:-no-run-file}")"
+  # The evidence always names the measured commit, because the re-measure block above and mbirtorch's
+  # dependency watch read it from there.
+  _ev="$(basename "${MC_RUN:-no_run_file_${_sha:0:8}_g$(printf '%04d' "$DEP_GEN").yaml}")"
   if [ "$MC_WARN_PERF" = "1" ]; then _ev="$_ev warn=perf"; elif [ "$MC_WARN" = "1" ]; then _ev="$_ev warn=info"; fi
-  if [ "$MC_WARN" = "1" ]; then   # a soft warning is visible whichever way the verdict goes
+  if [ "$MC_WARN" = "1" ] || [ "$MC_ENGINE_RC" = "1" ]; then   # the gate's lines are visible whichever way the verdict goes
     # The pattern matches only the gate's own lines.  A bare "warn" also matched library warnings
     # such as Triton 3.9's UserWarning, which every worker prints, and on 2026-11-26 those filled
     # all 25 lines and hid the gate lines.
-    { echo "### dep-canary $CANARY @ ${_sha:0:8} under torch $CANDIDATE — GATE WARN lines"
-      grep -aE "GATE: WARN|^ *SOFT |^[[:space:]]*warn[[:space:]]" "$CANARY_ELOG" | head -25; echo; } >>"$ALERT_BODY"
+    { echo "### dep-canary $CANARY @ ${_sha:0:8} under torch $CANDIDATE — gate lines"
+      grep -aE "GATE: (WARN|FAIL)|^ *(SOFT|HARD) |^[[:space:]]*warn[[:space:]]" "$CANARY_ELOG" | head -25; echo; } >>"$ALERT_BODY"
   fi
+  _aside=""   # the folder that takes the verdict run when it does not become the branch's newest run
   if [ "$_outcome" = "0" ]; then
     :
+  elif [ -z "$_why" ] && [ -n "$_warned" ]; then
+    _aside="unconfirmed"
+    ledger_write "$LEDGER" "$CANDIDATE" candidate "$_ev: first night of $_warned python=$ENV_PY"; LEDGER_DIRTY=1
+    log "dep-canary: torch $CANDIDATE stays a candidate; the next night decides about these warnings: $_warned."
+    LEDGER_ALERT="torch $CANDIDATE gave warnings about time or memory on one night: $_warned.  The next night measures it again and rejects it only if the same warning comes back.  Env restored to ${RUNS_ON:-?}.  Ledger: $LEDGER"
   elif [ -z "$_why" ]; then
     ledger_append "$LEDGER" "$CANDIDATE" validated "$_ev python=$ENV_PY" && LEDGER_DIRTY=1
     RUNS_ON="$CANDIDATE"
     log "dep-canary: torch $CANDIDATE VALIDATED ($_ev) — the nightly runs on it from now on."
-    [ "$MC_WARN_PERF" = "1" ] && LEDGER_ALERT="torch $CANDIDATE validated WITH a performance WARN (DEP_CANARY_WARN_IS_REJECT=0); the warn lines follow.  Ledger: $LEDGER"
+    if [ -n "$_first" ]; then
+      LEDGER_ALERT="torch $CANDIDATE validated: the warnings of the first night did not come back.  Ledger: $LEDGER"
+    elif [ "$MC_WARN_PERF" = "1" ]; then
+      LEDGER_ALERT="torch $CANDIDATE validated, with warnings that do not reject it; the gate lines follow.  Ledger: $LEDGER"
+    fi
   else
+    _aside="rejected"
     ledger_append "$LEDGER" "$CANDIDATE" rejected "$_ev: $_why python=$ENV_PY" && LEDGER_DIRTY=1
     log "dep-canary: torch $CANDIDATE REJECTED ($_why)."
     LEDGER_ALERT="torch $CANDIDATE REJECTED by the canary: $_why.  Env restored to ${RUNS_ON:-?}; the verdict run is set aside under results/$PLAT/${CANARY//\//_}/rejected/.  To accept the release anyway, edit its line in $LEDGER to 'validated' (the next start re-pins the env); to re-test it, change the line to 'candidate'."
-    [ "$MC_ENGINE_RC" = "1" ] && { echo "### dep-canary $CANARY @ ${_sha:0:8} under torch $CANDIDATE — GATE FAIL"
-      grep -aE "GATE: FAIL|^ *HARD " "$CANARY_ELOG" | head -25; echo; } >>"$ALERT_BODY"
-    if [ -n "$MC_RUN" ] && [ -f "$MC_RUN" ]; then
-      mkdir -p "$(dirname "$MC_RUN")/rejected"
-      for _f in "$MC_RUN" "${MC_RUN%.yaml}_table.yaml"; do [ -f "$_f" ] && mv -f "$_f" "$(dirname "$MC_RUN")/rejected/"; done
-      log "dep-canary: set aside $(basename "$MC_RUN") (and its table) under rejected/."
-    fi
   fi
-  if [ "$_outcome" = "0" ] || [ -n "$_why" ]; then   # the rest of the night runs on the ledger's torch
+  if [ -n "$_aside" ] && [ -n "$MC_RUN" ] && [ -f "$MC_RUN" ]; then
+    mkdir -p "$(dirname "$MC_RUN")/$_aside"
+    for _f in "$MC_RUN" "${MC_RUN%.yaml}_table.yaml"; do [ -f "$_f" ] && mv -f "$_f" "$(dirname "$MC_RUN")/$_aside/"; done
+    log "dep-canary: set aside $(basename "$MC_RUN") (and its table) under $_aside/."
+  fi
+  if [ "$_outcome" = "0" ] || [ -n "$_aside" ]; then   # the rest of the night runs on the ledger's torch
     if [ -n "$RUNS_ON" ] && [ "$(reg_installed_torch)" != "$RUNS_ON" ]; then
       if reg_pin_torch "$RUNS_ON" >"$WORK_DIR/pin_torch.log" 2>&1; then log "dep-canary: env restored to torch $RUNS_ON."
       else log "FATAL: could not restore torch $RUNS_ON (see $WORK_DIR/pin_torch.log) — not measuring the other branches tonight."; GATE_FAIL=1; CHANGED_BR=(); fi
