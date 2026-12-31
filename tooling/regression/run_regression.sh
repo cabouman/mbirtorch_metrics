@@ -623,6 +623,9 @@ TEST_FAIL=0
 # exit code, and therefore slurm's --mail-type=FAIL mail, tracks GATE_FAIL only.  A test-only
 # failure emails its detail WITHOUT flipping the exit code.
 ALERT_BODY="$(mktemp)"
+# The engine adds text to this file when mbirtorch's memory estimate is too low.  The text is mailed.
+# It does not count as a failure.
+export REG_ESTIMATE_MAIL="$(mktemp)"
 MAIL_TO="${REG_MAIL_TO:-buzzard@purdue.edu}"
 
 # measure_commit: run the engine for ONE (branch, sha) at a given dependency generation and reason.
@@ -990,31 +993,36 @@ fi
 fi   # end publish guard
 
 # ── Alert email: gate + test detail, addressed from the mbirtorch-nightly identity ────────────
-if [ "$GATE_FAIL" != "0" ] || [ "$TEST_FAIL" != "0" ] || [ -n "$LEDGER_ALERT" ]; then
+_what=""
+[ -s "$REG_ESTIMATE_MAIL" ] && _what="memory estimate"
+if [ "$GATE_FAIL" != "0" ] || [ "$TEST_FAIL" != "0" ] || [ -n "$LEDGER_ALERT" ]; then _what="regression"; fi
+if [ -n "$_what" ]; then
   SM="$(command -v sendmail || echo /usr/sbin/sendmail)"
   if [ -x "$SM" ]; then
     _brs="$(IFS=,; echo "${CHANGED_BR[*]}")"
     # The body holds UTF-8 text (the em dashes of the log lines).  Without a charset header some
     # mail readers decode it as Latin-1 and show each dash as "â€”".
-    { printf 'Subject: [mbirtorch-nightly] %s regression: %s\nTo: %s\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\n' "$PLAT" "${_brs:-<none>}" "$MAIL_TO"
+    { printf 'Subject: [mbirtorch-nightly] %s %s: %s\nTo: %s\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\n' "$PLAT" "$_what" "${_brs:-<none>}" "$MAIL_TO"
       echo "mbirtorch nightly ($PLAT) on $(hostname) at $(date '+%F %T')."
       [ -n "$TORCHWATCH" ] && { echo; echo "$TORCHWATCH"; [ -n "$HEADROOM" ] && echo "$HEADROOM"; echo; }
       echo "Branches measured this run: ${_brs:-<none>}"
       echo
       [ -n "$LEDGER_ALERT" ] && { echo "dep-canary: $LEDGER_ALERT"; echo; }
-      cat "$ALERT_BODY"
+      cat "$ALERT_BODY" "$REG_ESTIMATE_MAIL"
       [ -n "${SLURM_JOB_ID:-}" ] && echo "Full log: ${REG_LOG:-$WORK_DIR/nightly-${SLURM_JOB_ID}.log}"
       echo "Records:  $RES/<branch>/  (record book records_${PLAT}.yaml)"
-      echo
-      echo "Note: a hard-gate regression AUTO-ADVANCES the baseline, so an alert fires ONCE per"
-      echo "regressing change — review and revert if it is not an expected/accepted change.  Test"
-      echo "failures are non-fatal (they do not change the exit code)."
+      if [ "$_what" = "regression" ]; then
+        echo
+        echo "Note: a hard-gate regression AUTO-ADVANCES the baseline, so an alert fires ONCE per"
+        echo "regressing change — review and revert if it is not an expected/accepted change.  Test"
+        echo "failures are non-fatal (they do not change the exit code)."
+      fi
     } | "$SM" -t && log "notify email sent to $MAIL_TO." || log "WARN: notify email send failed (non-fatal)."
   else
     log "WARN: no sendmail found — notify email skipped (slurm --mail-type=FAIL still covers gate fails)."
   fi
 fi
-rm -f "$ALERT_BODY"
+rm -f "$ALERT_BODY" "$REG_ESTIMATE_MAIL"
 
 [ "$GATE_FAIL" = "0" ] || { log "REGRESSION DETECTED — exit 1 (alert)."; exit 1; }
 [ "$TEST_FAIL" = "0" ] && log "done — no regressions." \

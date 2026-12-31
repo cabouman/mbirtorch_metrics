@@ -25,6 +25,7 @@ Roles:
                                         worker, collect rows, gate, write the YAML.
   - worker --mode setup               : report the environment and the device count.
   - worker --mode auto-choice         : one unpinned settle, judged against the floors.
+  - worker --mode memory-estimate     : mbirtorch's memory estimates; needs no GPU.
   - worker --mode measure ...         : measure one cell group (all device counts).
 
 THE CELLS ARE PINNED, ALWAYS.  Every measured row calls ``configure_devices`` and then
@@ -45,6 +46,7 @@ Env vars (set by tooling/regression/run_regression.sh):
   REG_MEM_GATE_WINDOW (optional) rolling-min window in runs; default 1 (see build_config)
   REG_SKIP_TESTS (optional)  '1' when the wrapper owns the test step
   REG_SMOKE      (optional)  '1' -> a toy 1-cell sweep, for plumbing checks
+  REG_ESTIMATE_MAIL (optional)  a file; text about low memory estimates is added to it
 """
 import argparse
 import dataclasses
@@ -58,6 +60,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import traceback
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
@@ -860,20 +863,139 @@ def auto_choice_check(config, platform_key):
     return result
 
 
+# ── Memory estimate against measured peak ─────────────────────────────────────
+# mbirtorch uses its memory estimate to choose the number of GPUs and to refuse a reconstruction
+# that does not fit.  An estimate below the measured peak can let a reconstruction start that then
+# runs out of memory, so the wrapper mails it.  The gate does not see the result, because the gate
+# also decides whether a new torch version is accepted.
+#
+# The two tables name the tests that are compared.  The other tests have no usable estimate:
+# estimate_resources gives none for the filter, it does not accept a denoiser, and in mbirtorch
+# 0.2.1 it can be wrong for a translation model.
+MIN_ESTIMATE_RATIO = 1.0    # estimate / measured peak; a test below this ratio is mailed
+ESTIMATE_GEOMETRIES = {"parallel": "Parallel beam", "cone": "Cone beam",
+                       "multiaxis_parallel": "Multi-axis parallel beam"}
+# op -> (the attribute of the estimate, the name in the mail)
+ESTIMATE_OPS = {"forward": ("forward", "forward projection"),
+                "back": ("back", "back projection"),
+                "vcd_nonconst": ("recon", "reconstruction")}
+
+
+def estimate_memory(config, tests):
+    """Return mbirtorch's memory estimate in MB, without its safety margin, for each test.
+
+    Each test is a string from ``_cell_key``.  The function needs no GPU.
+    """
+    import mbirtorch
+    margin, estimates = None, {}
+    for test in tests:
+        geometry, op, size, n_devices = test.split("|")
+        model = make_model(config, geometry, parse_size_label(size), "gpu")
+        margin = float(model.memory_check_margin)
+        step = getattr(mbirtorch.estimate_resources(model, num_gpus=int(n_devices)),
+                       ESTIMATE_OPS[op][0])
+        estimates[test] = float(step.gpu_memory_gib) * 1024 / (1 + margin)
+    return {"margin": margin, "estimates_mb": estimates}
+
+
+def add_memory_estimates(cells, cfg_path, worker_env):
+    """Add ``mem_estimate_mb`` to each measured cell that has an estimate.
+
+    Returns the entry for the run file.  The entry holds the safety margin of the estimate, or the
+    error that stopped the comparison.  An error never stops the run.
+    """
+    tests = {_cell_key(c): c for c in cells if _cell_status(c) == "ok"
+             and c["geometry"] in ESTIMATE_GEOMETRIES and c["op"] in ESTIMATE_OPS}
+    try:
+        answer, rc = sc.run_worker(
+            os.path.abspath(__file__),
+            ["--worker", "--mode", "memory-estimate", "--config", cfg_path,
+             "--platform", "gpu", "--tests", *tests],
+            extra_env=dict(worker_env, CUDA_VISIBLE_DEVICES=""))
+        if answer is None:
+            answer = {"error": f"the worker gave no result (exit status {rc})"}
+    except Exception as e:                         # noqa: BLE001
+        answer = {"error": f"{type(e).__name__}: {e}"}
+    for test, estimate_mb in answer.pop("estimates_mb", {}).items():
+        tests[test]["mem_estimate_mb"] = estimate_mb
+    return answer
+
+
+def memory_estimate_mail(result, previous):
+    """Return the text for the mail about the memory estimates of a run, or "" if there is none.
+
+    The text lists each test whose estimate is too low, unless it was already too low in
+    ``previous``, the previous run of the same branch.
+    """
+    def low_tests(run):
+        return {_cell_key(c): c for c in run.get("cells") or [] if c.get("mem_estimate_mb")
+                and c["mem_estimate_mb"] < MIN_ESTIMATE_RATIO * c["mem_mb"]}
+
+    def excess_pct(c):
+        return 100 * (c["mem_mb"] / c["mem_estimate_mb"] - 1)
+
+    summary = result["memory_estimate"]
+    measured = (f"Measured: commit {(result.get('git_commit') or '?')[:8]} "
+                f"with torch {result['toolchain']['torch']}.")
+    if summary.get("error"):
+        return "\n".join([
+            f"{result['git_branch']}: the memory estimate was not checked", "",
+            "The run could not compare mbirtorch's memory estimate with the memory that the tests used.",
+            "All other results of the run are complete.",
+            f"The error was: {summary['error']}", "", measured, ""])
+
+    low, known = low_tests(result), low_tests(previous)
+    new = sorted((c for test, c in low.items() if test not in known), key=excess_pct, reverse=True)
+    if not new:
+        return ""
+    margin_pct = 100 * summary["margin"]
+    lines = [f"{result['git_branch']}: mbirtorch's memory estimate is too low", "",
+             "Tests that used more GPU memory than mbirtorch estimated:", ""]
+    for c in new:
+        unit, scale = ("GiB", 1024) if c["mem_mb"] >= 1024 else ("MiB", 1)
+        digits = 2 if unit == "GiB" else 0
+        excess = excess_pct(c)
+        n = c["n_devices"]
+        lines += [
+            f"* {ESTIMATE_GEOMETRIES[c['geometry']]}, {ESTIMATE_OPS[c['op']][1]}, "
+            f"sinogram {c['size'].replace('x', ' x ')}, {n} GPU{'s' if n > 1 else ''}",
+            f"  Estimated {c['mem_estimate_mb'] / scale:.{digits}f} {unit}, "
+            f"used {c['mem_mb'] / scale:.{digits}f} {unit}{' on each GPU' if n > 1 else ''} "
+            f"({f'{excess:.0f}%' if excess >= 1 else 'less than 1%'} more)."
+            + (" This exceeds the safety margin." if excess > margin_pct else ""), ""]
+    lines += [f"mbirtorch adds a safety margin of {margin_pct:.0f}% to its estimate.  If a reconstruction "
+              "needs more than the estimate and this margin, it can start and then run out of GPU "
+              "memory.", ""]
+    if len(low) > len(new):
+        lines += ["Tests that already had this problem in the previous run and are not listed: "
+                  f"{len(low) - len(new)}.", ""]
+    return "\n".join(lines + [measured, ""])
+
+
 def run_worker(argv):
     p = argparse.ArgumentParser(description="performance_tracking worker (internal)")
     p.add_argument("--worker", action="store_true")
-    p.add_argument("--mode", choices=["setup", "measure", "auto-choice"], required=True)
+    p.add_argument("--mode", choices=["setup", "measure", "auto-choice", "memory-estimate"],
+                   required=True)
     p.add_argument("--config", default=None)
     p.add_argument("--platform", required=True)
     p.add_argument("--geometry", default=None)
     p.add_argument("--op", default=None)
     p.add_argument("--size", default=None)
     p.add_argument("--device-counts", type=int, nargs="+", default=None)
+    p.add_argument("--tests", nargs="*", default=None)
     p.add_argument("--out-file", required=True)
     a = p.parse_args(argv)
     # The orchestrator sends SIGUSR1 to a worker that has passed its time limit.
     faulthandler.register(signal.SIGUSR1, all_threads=True)
+    if a.mode == "memory-estimate":   # before assert_platform, because this worker sees no GPU
+        try:
+            answer = estimate_memory(Config.from_dict(sc.load_yaml(a.config)), a.tests)
+        except Exception as e:                     # noqa: BLE001
+            traceback.print_exc()
+            answer = {"error": f"{type(e).__name__}: {e}"}
+        sc.write_worker_result(a.out_file, answer)
+        return
     assert_platform(a.platform)
     if a.mode == "setup":
         sc.write_worker_result(a.out_file, probe_environment(a.platform))
@@ -1469,6 +1591,11 @@ def run(config, platform_key):
                     cells.append({"geometry": geometry, "op": op, "size": label,
                                   "n_devices": f["n_devices"], "failed": True,
                                   "oom": bool(f.get("oom")), "error": f.get("error")})
+    if platform_key == "gpu":
+        print("\n=== memory estimates ===")
+        memory_estimate = add_memory_estimates(cells, cfg_path, worker_env)
+    else:
+        memory_estimate = {"skipped": "cpu platform: the estimate is for GPUs"}
     os.path.exists(cfg_path) and os.remove(cfg_path)
 
     prov = git_provenance(config.lib_root)
@@ -1504,9 +1631,11 @@ def run(config, platform_key):
         "config": cfg_dict, "device_counts": sorted(swept_counts), "cells": cells,
         "policy": {},
         "auto_choice": auto_choice,
+        "memory_estimate": memory_estimate,
     }
 
     gate_dict = None
+    ref = {}
     if config.compare_to_prior:
         W = max(1, int(getattr(config, "mem_gate_window", 1)))
         # The prior lookup must use the name THIS run is saved under (below): a `_gNNNN`
@@ -1562,6 +1691,12 @@ def run(config, platform_key):
         print(f"\n  established {n_baselines} baseline record(s) (first run for these cells)")
     if gate_dict:
         _print_gate(gate_dict)
+    mail = memory_estimate_mail(result, ref)
+    if mail:
+        print("\n" + mail)
+        if os.environ.get("REG_ESTIMATE_MAIL"):
+            with open(os.environ["REG_ESTIMATE_MAIL"], "a") as f:
+                f.write(mail + "\n")
     print(f"\nOutput written to: {out_path}")
     print(f"Record book:       {records_path}")
     return result

@@ -87,6 +87,18 @@ automatic path a user hits by default.
 The engine refuses to measure under `MBIRTORCH_MEMORY_CALIBRATION`.  That mode resets and owns the
 peak-memory counter, which is the ruler these rows read.
 
+## The check of the memory estimate
+
+mbirtorch estimates the GPU memory of a reconstruction before it starts.  After the measurements of a
+GPU run, the engine compares this estimate with the peak memory of each test.  It compares the
+projections and the reconstructions in parallel, cone, and multi-axis parallel beam.  The run file
+holds the estimate of each test as `mem_estimate_mb`.
+
+A mail lists the tests whose estimate is lower than the measured memory.  It leaves out a test whose
+estimate was already too low in the branch's previous run.  If the engine cannot make the comparison,
+the mail gives the error.  The comparison never fails a run, and it has no part in the verdict on a
+new torch version.
+
 ## One-time setup
 
 1. Clone this repo somewhere stable.  That clone is the entry point.
