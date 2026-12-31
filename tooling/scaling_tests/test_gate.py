@@ -1,10 +1,10 @@
-"""Tests for the rolling-min memory gate in performance_tracking.py.
+"""Tests for the gate and for the mail about memory estimates in performance_tracking.py.
 
 Runnable two ways:
   * ``pytest tooling/scaling_tests/test_gate.py``
   * ``python tooling/scaling_tests/test_gate.py``   (prints a per-case trace)
 
-Background: a per-run memory transient would make a single-shot memory compare false-fire.
+Background of the memory gate: a per-run memory transient would make a single-shot memory compare false-fire.
 The gate can roll a MIN over the last ``Config.mem_gate_window`` runs instead, applied to both
 sides and to memory only.  A one-run transient then cannot false-fire, while a real floor shift
 is still caught with about (W-1) runs of lag.  These tests cover the window at every setting,
@@ -123,9 +123,45 @@ def test_time_limits():
     assert not _time_warning("cpu", 1, 60, 90)
 
 
+def _estimate_run(estimates, **summary):
+    """A run whose tests all used 2000 MB.  ``estimates`` maps a number of GPUs to its estimate in MB."""
+    cells = [{**_cell(2000.0), "n_devices": n, "mem_estimate_mb": mb} for n, mb in estimates.items()]
+    return {"cells": cells, "git_branch": "main", "git_commit": "0123456789",
+            "toolchain": {"torch": "2.14.1"}, "memory_estimate": {"margin": 0.15, **summary}}
+
+
+def test_low_memory_estimate_is_mailed_once():
+    good, low = _estimate_run({1: 2100.0, 2: 2100.0}), _estimate_run({1: 1900.0, 2: 1000.0})
+    assert pt.memory_estimate_mail(good, {}) == ""
+    # An error in the estimate appears after a run with good estimates, or after a run with none.
+    for previous in (good, _run(2000.0), {}):
+        mail = pt.memory_estimate_mail(low, previous)
+        assert "1 GPU\n  Estimated 1.86 GiB, used 1.95 GiB (5% more).\n" in mail
+        assert "2 GPUs\n  Estimated 0.98 GiB, used 1.95 GiB on each GPU (100% more). This exceeds" in mail
+    # The next run does not repeat it.  A later mail about another test only counts it.
+    assert pt.memory_estimate_mail(low, low) == ""
+    mail = pt.memory_estimate_mail(low, _estimate_run({1: 1900.0, 2: 2100.0}))
+    assert "2 GPUs" in mail and "1 GPU\n" not in mail and "not listed: 1." in mail
+
+
+def test_failed_memory_estimate_is_mailed_and_does_not_stop_the_run():
+    def timeout(*args, **kwargs):
+        raise sc.WorkerTimeout("no result after 20 minutes")
+    run_worker = sc.run_worker
+    try:
+        for worker, message in ((timeout, "no result after 20 minutes"),
+                                (lambda *args, **kwargs: (None, 1), "exit status 1")):
+            sc.run_worker = worker
+            answer = pt.add_memory_estimates([_cell(2000.0)], "", {})
+            mail = pt.memory_estimate_mail(_estimate_run({}, **answer), {})
+            assert "was not checked" in mail and message in mail
+    finally:
+        sc.run_worker = run_worker
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:
         fn()
         print(f"  PASS  {fn.__name__}")
-    print(f"\nALL {len(fns)} GATE TESTS PASSED")
+    print(f"\nALL {len(fns)} TESTS PASSED")
