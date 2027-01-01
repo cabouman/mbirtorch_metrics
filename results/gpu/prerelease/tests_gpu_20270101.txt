@@ -1,0 +1,45 @@
+Running pytest with multiple workers on all tests.
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/buzzard/.mbirtorch/regression/lib_prerelease
+configfile: pyproject.toml
+plugins: xdist-3.9.0
+created: 4/4 workers
+4 workers [398 items]
+
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 72%]
+........................................................................ [ 90%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+tests/test_cone_thick_slices.py::test_thick_slice_forward_kernel_parity
+tests/test_adjoint.py::test_parallel_back_projection_accepts_no_pixels[cpu]
+tests/test_adjoint.py::test_projector_adjointness[cpu-parallel]
+tests/test_exact_line_integrals.py::test_forward_projection_error_is_the_same_in_every_row[cpu-False]
+  /home/buzzard/.conda/envs/mbirtorch_regression/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+    warn_once(FP_FUSION_DEFAULT_WARNING)
+
+tests/test_cone_thick_slices.py: 1 warning
+tests/test_triton_cone.py: 5 warnings
+tests/test_vcd_sinograms.py: 5 warnings
+  /home/buzzard/.mbirtorch/regression/lib_prerelease/mbirtorch/cone_beam.py:525: UserWarning: Cone angle is more than 45 degrees.  This will likely produce recon artifacts.
+    warnings.warn('Cone angle is more than 45 degrees.  This will likely '
+
+tests/test_device_policy.py: 1 warning
+tests/test_recon_smoke.py: 2 warnings
+tests/test_mace4d.py: 16 warnings
+tests/test_sharding.py: 6 warnings
+  /home/buzzard/.mbirtorch/regression/lib_prerelease/mbirtorch/vcd_utils.py:154: UserWarning: 
+  The number of partition subsets is greater than the number of pixels in the region of reconstruction.  
+  Reducing the number of subsets to equal the number of indices.
+    warnings.warn('\nThe number of partition subsets is greater than the number of '
+
+tests/test_triton_multiaxis.py::test_multiaxis_forward_slice_tap_radius_covers_every_contributing_slice[edge]
+tests/test_triton_multiaxis.py::test_multiaxis_forward_kernel_parity[edge]
+  /home/buzzard/.mbirtorch/regression/lib_prerelease/mbirtorch/multiaxis_parallel.py:210: UserWarning: One or more elevation angles exceed 45 degrees. This may degrade approximation quality.
+    warnings.warn("One or more elevation angles exceed 45 degrees. "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 398 passed, 42 warnings in 269.01s (0:04:29) =================

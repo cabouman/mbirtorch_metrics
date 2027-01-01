@@ -108,26 +108,26 @@ parallel|direct_filter|1024x1008x992|1:
     prev:
 parallel|forward|200x208x160|1:
   min_ms:
-    value: 3.0629230896010995
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 3.110912046395242
+    value: 2.7788879815489054
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 3.0629230896010995
   mem_mb:
-    value: 161.0
-    commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
-    date: '20260913'
-    prev: 161.6
+    value: 125.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 161.0
 parallel|forward|512x448x384|4:
   min_ms:
-    value: 16.544185986276716
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 25.122247985564172
+    value: 14.78599407710135
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 16.544185986276716
   mem_mb:
-    value: 474.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 398.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 474.9
   speedup:
     value: 3.582912704756751
     commit: aa06a44c5833363a4aa7c0a61730af071bd10fab
@@ -135,15 +135,15 @@ parallel|forward|512x448x384|4:
     prev: 3.5214634078007605
 parallel|forward|512x448x384|2:
   min_ms:
-    value: 29.87102000042796
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 46.881845919415355
+    value: 26.4446169603616
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 29.87102000042796
   mem_mb:
-    value: 691.3
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 615.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 691.3
   speedup:
     value: 1.9360272259599345
     commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
@@ -151,53 +151,53 @@ parallel|forward|512x448x384|2:
     prev: 1.8756658176479921
 parallel|forward|512x448x384|1:
   min_ms:
-    value: 57.82284995075315
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 57.83110798802227
+    value: 35.49516899511218
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 57.82284995075315
   mem_mb:
-    value: 1212.0
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1151.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1212.0
 parallel|forward|513x449x385|1:
   min_ms:
-    value: 67.12532299570739
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 67.18806101707742
+    value: 46.99379811063409
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 67.12532299570739
   mem_mb:
-    value: 1429.2
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1368.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1429.2
 parallel|forward|1024x1008x992|4:
   min_ms:
-    value: 426.70347198145464
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 624.5480701327324
+    value: 273.673975141719
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 426.70347198145464
   mem_mb:
-    value: 3096.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 3001.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 3096.9
   speedup:
-    value: 4.191218174733185
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 4.057232476265335
+    value: 4.476241905757097
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4.191218174733185
 parallel|forward|1024x1008x992|2:
   min_ms:
-    value: 843.2190589956008
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 1236.1730479169637
+    value: 607.7342398930341
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 843.2190589956008
   mem_mb:
-    value: 4815.2
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 4719.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4815.2
   speedup:
     value: 2.1209285154449473
     commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
@@ -205,15 +205,15 @@ parallel|forward|1024x1008x992|2:
     prev: 2.0479316261087215
 parallel|forward|1024x1008x992|1:
   min_ms:
-    value: 1777.6295270305127
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 1784.295908990316
+    value: 1225.0309160444885
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1777.6295270305127
   mem_mb:
-    value: 9737.4
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 9507.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 9737.4
 parallel|back|200x208x160|1:
   min_ms:
     value: 1.6797520220279694
@@ -221,10 +221,10 @@ parallel|back|200x208x160|1:
     date: '20260905'
     prev: 1.7210240475833416
   mem_mb:
-    value: 109.5
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 109.7
+    value: 77.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 109.5
 parallel|back|512x448x384|4:
   min_ms:
     value: 13.244640082120895
@@ -243,15 +243,15 @@ parallel|back|512x448x384|4:
     prev: 2.175463058214046
 parallel|back|512x448x384|2:
   min_ms:
-    value: 17.380774952471256
-    commit: 39a9eff54588607b1d79276e2f186970fa24d404
-    date: '20260905'
-    prev: 17.510751960799098
+    value: 16.415726160630584
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 17.380774952471256
   mem_mb:
-    value: 650.6
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 647.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 650.6
   speedup:
     value: 1.8079986243009782
     commit: 296f7381d919e070f1de5065d071e94a0a3c838f
@@ -259,32 +259,32 @@ parallel|back|512x448x384|2:
     prev: 1.8045393744150269
 parallel|back|512x448x384|1:
   min_ms:
-    value: 28.61280203796923
-    commit: ebb71a1f55dada51c8dab9e4368fdbccf7c3d751
-    date: '20261013'
-    prev: 28.914866968989372
+    value: 24.285849882289767
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 28.61280203796923
   mem_mb:
-    value: 847.7
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 959.0
+    value: 815.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 847.7
 parallel|back|513x449x385|1:
   min_ms:
-    value: 29.483236372470856
-    commit: ebb71a1f55dada51c8dab9e4368fdbccf7c3d751
-    date: '20261015'
-    prev: 30.17090680077672
+    value: 29.237768845632672
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 29.483236372470856
   mem_mb:
-    value: 859.7
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 982.1
+    value: 827.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 859.7
 parallel|back|1024x1008x992|4:
   min_ms:
-    value: 245.2370598912239
-    commit: 26bd0ea988bd83e99e8e4cbe2fa8223ac4d104d2
-    date: '20260830'
-    prev: 246.22516497038305
+    value: 237.1064310427755
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 245.2370598912239
   mem_mb:
     value: 4140.9
     commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
@@ -297,15 +297,15 @@ parallel|back|1024x1008x992|4:
     prev: 3.1734849472177884
 parallel|back|1024x1008x992|2:
   min_ms:
-    value: 399.9244070146233
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 403.1305671669543
+    value: 341.0069909878075
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 399.9244070146233
   mem_mb:
-    value: 6869.8
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 7488.5
+    value: 6837.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 6869.8
   speedup:
     value: 1.9211847302466971
     commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
@@ -313,15 +313,15 @@ parallel|back|1024x1008x992|2:
     prev: 1.888256825753356
 parallel|back|1024x1008x992|1:
   min_ms:
-    value: 753.3299659844488
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 775.2372099785134
+    value: 633.1522900145501
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 753.3299659844488
   mem_mb:
-    value: 8798.7
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 11117.3
+    value: 8766.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 8798.7
 parallel|vcd_nonconst|200x208x160|1:
   min_ms:
     value: 215.4466388747096
@@ -329,10 +329,10 @@ parallel|vcd_nonconst|200x208x160|1:
     date: '20261009'
     prev: 219.45758303627372
   mem_mb:
-    value: 234.9
-    commit: 498294d8e959cd66a4cb72e0c004aa0bf156d75a
-    date: '20260922'
-    prev: 235.6
+    value: 207.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 234.9
 parallel|vcd_nonconst|512x448x384|4:
   min_ms:
     value: 1600.9276050608605
@@ -340,10 +340,10 @@ parallel|vcd_nonconst|512x448x384|4:
     date: '20261010'
     prev: 1614.7531539900228
   mem_mb:
-    value: 715.8
-    commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
-    date: '20260913'
-    prev: 716.5
+    value: 640.6
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 715.8
   speedup:
     value: 0.6896218035929108
     commit: 11ff658ef11f482067b3825e318e7001f4f57019
@@ -356,10 +356,10 @@ parallel|vcd_nonconst|512x448x384|2:
     date: '20260829'
     prev: 888.784465030767
   mem_mb:
-    value: 1163.0
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1003.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1163.0
   speedup:
     value: 1.2449126629525962
     commit: 5e23a151310aeede6c72e084308617ee6a73dc28
@@ -367,37 +367,37 @@ parallel|vcd_nonconst|512x448x384|2:
     prev: 1.2416413252937495
 parallel|vcd_nonconst|512x448x384|1:
   min_ms:
-    value: 825.2802300266922
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 826.1758620210458
+    value: 710.8572479337454
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 825.2802300266922
   mem_mb:
-    value: 2145.7
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 2001.6
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2145.7
 parallel|vcd_nonconst|513x449x385|1:
   min_ms:
-    value: 892.699513991829
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 1029.595986008644
+    value: 736.4221150055528
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 892.699513991829
   mem_mb:
-    value: 2369.4
-    commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
-    date: '20260913'
-    prev: 2370.3
+    value: 2254.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2369.4
 parallel|vcd_nonconst|1024x1008x992|4:
   min_ms:
-    value: 5671.4911489980295
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 5813.499599928036
+    value: 4962.902690982446
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 5671.4911489980295
   mem_mb:
-    value: 6453.7
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 6384.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 6453.7
   speedup:
     value: 3.4896432292104445
     commit: bf9d73cb12760a35aa8c89011b78bc6835132e0e
@@ -405,31 +405,31 @@ parallel|vcd_nonconst|1024x1008x992|4:
     prev: 3.4552345834913574
 parallel|vcd_nonconst|1024x1008x992|2:
   min_ms:
-    value: 8271.46598501713
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 9465.562311001122
+    value: 5815.4314460698515
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 8271.46598501713
   mem_mb:
-    value: 11467.9
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 12055.3
+    value: 10946.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 11467.9
   speedup:
-    value: 1.8702988835857932
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 1.8512190688137948
+    value: 1.8899826389300385
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1.8702988835857932
 parallel|vcd_nonconst|1024x1008x992|1:
   min_ms:
-    value: 14891.726614994695
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 17483.957900025416
+    value: 10991.064470959827
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 14891.726614994695
   mem_mb:
-    value: 21769.9
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 23032.1
+    value: 20998.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 21769.9
 cone|direct_filter|200x208x160|1:
   min_ms:
     value: 4.74221003241837
@@ -540,26 +540,26 @@ cone|direct_filter|1024x1008x992|1:
     prev:
 cone|forward|200x208x160|1:
   min_ms:
-    value: 6.6573910298757255
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 6.730184017214924
+    value: 4.803728079423308
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 6.6573910298757255
   mem_mb:
-    value: 157.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 122.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 157.9
 cone|forward|512x448x384|4:
   min_ms:
-    value: 51.85791495023295
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 76.0652800090611
+    value: 32.86067792214453
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 51.85791495023295
   mem_mb:
-    value: 474.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 458.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 474.9
   speedup:
     value: 4.0301325180025795
     commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
@@ -567,15 +567,15 @@ cone|forward|512x448x384|4:
     prev: 4.02088017773469
 cone|forward|512x448x384|2:
   min_ms:
-    value: 89.34082702035084
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 89.68823298346251
+    value: 49.89204811863601
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 89.34082702035084
   mem_mb:
-    value: 691.3
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 675.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 691.3
   speedup:
     value: 2.0510525730408578
     commit: 02f34980685fb6e1a0deb1f561ee0bd50709dc5c
@@ -583,37 +583,37 @@ cone|forward|512x448x384|2:
     prev: 2.0199823825785326
 cone|forward|512x448x384|1:
   min_ms:
-    value: 178.6046850029379
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 178.6709019797854
+    value: 88.49427313543856
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 178.6046850029379
   mem_mb:
-    value: 1268.3
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1236.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1268.3
 cone|forward|513x449x385|1:
   min_ms:
-    value: 178.91868494916707
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 183.30682499799877
+    value: 95.52278998307884
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 178.91868494916707
   mem_mb:
-    value: 1279.4
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1247.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1279.4
 cone|forward|1024x1008x992|4:
   min_ms:
-    value: 1300.390360003803
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 2080.7718039723113
+    value: 658.3303238730878
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1300.390360003803
   mem_mb:
-    value: 3096.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 3080.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 3096.9
   speedup:
     value: 3.847351749304411
     commit: 11ff658ef11f482067b3825e318e7001f4f57019
@@ -621,15 +621,15 @@ cone|forward|1024x1008x992|4:
     prev: 3.8460263244154542
 cone|forward|1024x1008x992|2:
   min_ms:
-    value: 2438.352818018757
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 2444.9039479950443
+    value: 1296.1160859558731
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2438.352818018757
   mem_mb:
-    value: 4815.2
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 4799.2
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4815.2
   speedup:
     value: 1.9888060416186821
     commit: da7fc90d9a36307a378526a4823109529cdedac8
@@ -637,37 +637,37 @@ cone|forward|1024x1008x992|2:
     prev: 1.9870100361742273
 cone|forward|1024x1008x992|1:
   min_ms:
-    value: 4808.742975001223
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 4809.978614968713
+    value: 2312.777276849374
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4808.742975001223
   mem_mb:
-    value: 8791.1
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 8759.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 8791.1
 cone|back|200x208x160|1:
   min_ms:
-    value: 7.04169599339366
-    commit: d52f0636f63f338089a73ed6c3f6d84d3905c9e1
-    date: '20260926'
-    prev: 7.101170951500535
+    value: 4.300162894651294
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 7.04169599339366
   mem_mb:
-    value: 167.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 138.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 167.9
 cone|back|512x448x384|4:
   min_ms:
-    value: 56.59116478636861
-    commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
-    date: '20260917'
-    prev: 57.67237697727978
+    value: 44.62113790214062
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 56.59116478636861
   mem_mb:
-    value: 716.5
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 684.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 716.5
   speedup:
     value: 2.6956718361301633
     commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
@@ -675,15 +675,15 @@ cone|back|512x448x384|4:
     prev: 2.645965988999163
 cone|back|512x448x384|2:
   min_ms:
-    value: 92.49573620036244
-    commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
-    date: '20260917'
-    prev: 92.64893690124154
+    value: 57.66464117914438
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 92.49573620036244
   mem_mb:
-    value: 1016.3
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 984.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1016.3
   speedup:
     value: 1.6492782841142155
     commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
@@ -691,37 +691,37 @@ cone|back|512x448x384|2:
     prev: 1.649163521247318
 cone|back|512x448x384|1:
   min_ms:
-    value: 151.22065495233983
-    commit: aa06a44c5833363a4aa7c0a61730af071bd10fab
-    date: '20261001'
-    prev: 151.29215898923576
+    value: 89.27249489352107
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 151.22065495233983
   mem_mb:
-    value: 1184.3
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 1240.1
+    value: 1152.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1184.3
 cone|back|513x449x385|1:
   min_ms:
-    value: 173.69070276618004
-    commit: 296f7381d919e070f1de5065d071e94a0a3c838f
-    date: '20261016'
-    prev: 173.79948508460075
+    value: 99.38539378345013
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 173.69070276618004
   mem_mb:
-    value: 1198.0
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 1261.2
+    value: 1166.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1198.0
 cone|back|1024x1008x992|4:
   min_ms:
-    value: 1241.5726049803197
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 1244.0610001794994
+    value: 733.4742180537432
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1241.5726049803197
   mem_mb:
-    value: 4193.2
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 4533.0
+    value: 4161.2
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4193.2
   speedup:
     value: 3.6499304292274704
     commit: 2e2a987c751752e62722044be52190830ca1e3bf
@@ -729,15 +729,15 @@ cone|back|1024x1008x992|4:
     prev: 3.6400776750820194
 cone|back|1024x1008x992|2:
   min_ms:
-    value: 2314.2489269957878
-    commit: 0d4ed6615e63a3a5ed6a85cc5cb6b57252fcb1f1
-    date: '20261026'
-    prev: 2318.670056760311
+    value: 1250.2695880830288
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2314.2489269957878
   mem_mb:
-    value: 6663.9
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 7756.6
+    value: 6631.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 6663.9
   speedup:
     value: 1.9453314769841619
     commit: f27ed09feb42aca5df4a5a6faf8377804741919b
@@ -745,15 +745,15 @@ cone|back|1024x1008x992|2:
     prev: 1.9376728891516235
 cone|back|1024x1008x992|1:
   min_ms:
-    value: 4499.239378143102
-    commit: ebb71a1f55dada51c8dab9e4368fdbccf7c3d751
-    date: '20261015'
-    prev: 4499.44599205628
+    value: 2343.2392140384763
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4499.239378143102
   mem_mb:
-    value: 8592.8
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 11145.2
+    value: 8560.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 8592.8
 cone|vcd_nonconst|200x208x160|1:
   min_ms:
     value: 317.65058310702443
@@ -761,10 +761,10 @@ cone|vcd_nonconst|200x208x160|1:
     date: '20261011'
     prev: 322.7378799347207
   mem_mb:
-    value: 231.6
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 211.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 231.6
 cone|vcd_nonconst|512x448x384|4:
   min_ms:
     value: 2219.706862932071
@@ -772,10 +772,10 @@ cone|vcd_nonconst|512x448x384|4:
     date: '20261007'
     prev: 2235.673677059822
   mem_mb:
-    value: 894.2
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 867.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 894.2
   speedup:
     value: 1.1439452035029265
     commit: bf9d73cb12760a35aa8c89011b78bc6835132e0e
@@ -783,15 +783,15 @@ cone|vcd_nonconst|512x448x384|4:
     prev: 1.1350096940094454
 cone|vcd_nonconst|512x448x384|2:
   min_ms:
-    value: 1686.3978740293533
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 1686.678895028308
+    value: 1449.206962948665
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1686.3978740293533
   mem_mb:
-    value: 1361.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 1341.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1361.9
   speedup:
     value: 1.4896356481807171
     commit: 9f140be1e275c4ec577db0e1067745c157bbb2a6
@@ -799,37 +799,37 @@ cone|vcd_nonconst|512x448x384|2:
     prev: 1.483863562167909
 cone|vcd_nonconst|512x448x384|1:
   min_ms:
-    value: 2018.3986880001612
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 2106.119651987683
+    value: 1437.7155702095479
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2018.3986880001612
   mem_mb:
-    value: 2201.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 2133.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2201.9
 cone|vcd_nonconst|513x449x385|1:
   min_ms:
-    value: 2266.222067992203
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 2645.0365219498053
+    value: 1501.301537035033
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2266.222067992203
   mem_mb:
-    value: 2218.9
-    commit: 9825a43c019e5d72dd8a4ca872e8f9b69e4d6517
-    date: '20260823'
-    prev:
+    value: 2025.6
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2218.9
 cone|vcd_nonconst|1024x1008x992|4:
   min_ms:
-    value: 14405.393550987355
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 17128.046519937925
+    value: 9385.032910853624
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 14405.393550987355
   mem_mb:
-    value: 6456.7
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 7007.8
+    value: 6406.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 6456.7
   speedup:
     value: 3.5192624155235412
     commit: da7fc90d9a36307a378526a4823109529cdedac8
@@ -837,10 +837,10 @@ cone|vcd_nonconst|1024x1008x992|4:
     prev: 3.4977977187830516
 cone|vcd_nonconst|1024x1008x992|2:
   min_ms:
-    value: 24045.115769957192
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 24078.765416983515
+    value: 14042.414703872055
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 24045.115769957192
   mem_mb:
     value: 11651.3
     commit: f27ed09feb42aca5df4a5a6faf8377804741919b
@@ -853,15 +853,15 @@ cone|vcd_nonconst|1024x1008x992|2:
     prev: 1.9104435314840165
 cone|vcd_nonconst|1024x1008x992|1:
   min_ms:
-    value: 44831.66083798278
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 47251.35113601573
+    value: 25737.717645941302
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 44831.66083798278
   mem_mb:
-    value: 21769.9
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 23502.8
+    value: 21510.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 21769.9
 denoiser|denoise|225x241x257|1:
   min_ms:
     value: 107.90437296964228
@@ -880,10 +880,10 @@ denoiser|denoise|512x448x384|1:
     date: '20261011'
     prev: 221.4700860204175
   mem_mb:
-    value: 1093.8
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev: 1096.8
+    value: 1073.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1093.8
 denoiser|denoise|1024x1008x992|1:
   min_ms:
     value: 2050.0712729990482
@@ -962,10 +962,10 @@ translation|direct_filter|15x2048x2048|1:
     prev:
 translation|forward|15x65x65|1:
   min_ms:
-    value: 0.6666500121355057
-    commit: 11ff658ef11f482067b3825e318e7001f4f57019
-    date: '20261011'
-    prev: 0.6923740729689598
+    value: 0.6582040805369616
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 0.6666500121355057
   mem_mb:
     value: 12.0
     commit: 44da2e9dc7dd97e0790d8f9a6a39db2575385dd8
@@ -973,10 +973,10 @@ translation|forward|15x65x65|1:
     prev: 21.3
 translation|forward|15x257x257|1:
   min_ms:
-    value: 2.9297529836185277
-    commit: d52f0636f63f338089a73ed6c3f6d84d3905c9e1
-    date: '20260926'
-    prev: 3.00942687317729
+    value: 2.897673984989524
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2.9297529836185277
   mem_mb:
     value: 172.1
     commit: 44da2e9dc7dd97e0790d8f9a6a39db2575385dd8
@@ -1032,10 +1032,10 @@ translation|back|15x65x65|1:
     date: '20261002'
     prev: 0.6344320136122406
   mem_mb:
-    value: 50.9
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 39.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 50.9
 translation|back|15x257x257|1:
   min_ms:
     value: 1.433260040357709
@@ -1043,10 +1043,10 @@ translation|back|15x257x257|1:
     date: '20261002'
     prev: 1.5135409776121378
   mem_mb:
-    value: 773.9
-    commit: 44da2e9dc7dd97e0790d8f9a6a39db2575385dd8
-    date: '20260928'
-    prev: 775.1
+    value: 623.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 773.9
 translation|back|15x2048x2048|4:
   min_ms:
     value: 369.9480490759015
@@ -1167,10 +1167,10 @@ multiaxis_parallel|direct_filter|513x449x385|4:
     date: '20260829'
     prev:
   speedup:
-    value: 1.940853002146815
-    commit: bf9d73cb12760a35aa8c89011b78bc6835132e0e
-    date: '20261007'
-    prev: 1.8242907029355044
+    value: 1.9601286666159972
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1.940853002146815
 multiaxis_parallel|direct_filter|513x449x385|2:
   min_ms:
     value: 9.489229007158428
@@ -1248,32 +1248,32 @@ multiaxis_parallel|forward|129x113x97|1:
     date: '20261219'
     prev: 2.125264029018581
   mem_mb:
-    value: 56.3
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 24.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 56.3
 multiaxis_parallel|forward|256x224x192|1:
   min_ms:
-    value: 11.812006938271224
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 11.827891983557492
+    value: 6.685492116957903
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 11.812006938271224
   mem_mb:
-    value: 204.7
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 171.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 204.7
 multiaxis_parallel|forward|512x448x384|4:
   min_ms:
-    value: 57.80405999394134
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 57.96203896170482
+    value: 30.840022023767233
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 57.80405999394134
   mem_mb:
-    value: 426.9
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 394.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 426.9
   speedup:
     value: 3.7290619033522936
     commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
@@ -1281,15 +1281,15 @@ multiaxis_parallel|forward|512x448x384|4:
     prev: 3.726791202755794
 multiaxis_parallel|forward|512x448x384|2:
   min_ms:
-    value: 93.13436807133257
-    commit: ae82c8f5b7911892ab87ab1a877414aa9dd7f88d
-    date: '20261219'
-    prev: 93.20665994891897
+    value: 47.0053581520915
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 93.13436807133257
   mem_mb:
-    value: 643.3
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 611.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 643.3
   speedup:
     value: 1.9763480744015174
     commit: 0d4ed6615e63a3a5ed6a85cc5cb6b57252fcb1f1
@@ -1297,26 +1297,26 @@ multiaxis_parallel|forward|512x448x384|2:
     prev: 1.9589596914793301
 multiaxis_parallel|forward|512x448x384|1:
   min_ms:
-    value: 181.79510498885065
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 305.95554801402614
+    value: 82.49106607399881
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 181.79510498885065
   mem_mb:
-    value: 987.1
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 955.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 987.1
 multiaxis_parallel|forward|513x449x385|4:
   min_ms:
-    value: 51.76584504079074
-    commit: 2e2a987c751752e62722044be52190830ca1e3bf
-    date: '20261218'
-    prev: 51.786018011625856
+    value: 30.935832066461444
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 51.76584504079074
   mem_mb:
-    value: 433.1
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 401.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 433.1
   speedup:
     value: 3.7576336828892125
     commit: d9e89332f80f967b4e83da5c0f7bdade6dd36b62
@@ -1324,15 +1324,15 @@ multiaxis_parallel|forward|513x449x385|4:
     prev: 3.7474589612423217
 multiaxis_parallel|forward|513x449x385|2:
   min_ms:
-    value: 95.3440360026434
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 163.20735798217356
+    value: 56.495963828638196
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 95.3440360026434
   mem_mb:
-    value: 655.1
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 623.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 655.1
   speedup:
     value: 1.9331317692636345
     commit: da7fc90d9a36307a378526a4823109529cdedac8
@@ -1340,26 +1340,26 @@ multiaxis_parallel|forward|513x449x385|2:
     prev: 1.9280258924392464
 multiaxis_parallel|forward|513x449x385|1:
   min_ms:
-    value: 181.4372389926575
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 314.66801202623174
+    value: 85.91158408671618
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 181.4372389926575
   mem_mb:
-    value: 997.1
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 965.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 997.1
 multiaxis_parallel|forward|1024x1008x992|4:
   min_ms:
-    value: 1319.5421750133391
-    commit: 06c53f20fbd82fdcc14477d49479e51580966c81
-    date: '20261215'
-    prev: 1321.2949939770624
+    value: 642.4097090493888
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1319.5421750133391
   mem_mb:
-    value: 3048.9
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 3016.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 3048.9
   speedup:
     value: 3.824445109284917
     commit: d52f0636f63f338089a73ed6c3f6d84d3905c9e1
@@ -1367,15 +1367,15 @@ multiaxis_parallel|forward|1024x1008x992|4:
     prev: 3.8181203855781587
 multiaxis_parallel|forward|1024x1008x992|2:
   min_ms:
-    value: 2489.7717109997757
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 4474.975929828361
+    value: 1249.4539360050112
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2489.7717109997757
   mem_mb:
-    value: 4767.2
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 4735.2
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4767.2
   speedup:
     value: 1.947464747614152
     commit: 498294d8e959cd66a4cb72e0c004aa0bf156d75a
@@ -1383,15 +1383,15 @@ multiaxis_parallel|forward|1024x1008x992|2:
     prev: 1.9468583741931824
 multiaxis_parallel|forward|1024x1008x992|1:
   min_ms:
-    value: 4817.235229013022
-    commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
-    date: '20261128'
-    prev: 8691.251514013857
+    value: 2224.443064071238
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4817.235229013022
   mem_mb:
-    value: 9657.6
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 9625.6
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 9657.6
 multiaxis_parallel|back|129x113x97|1:
   min_ms:
     value: 1.7341109924018383
@@ -1399,32 +1399,32 @@ multiaxis_parallel|back|129x113x97|1:
     date: '20261026'
     prev: 1.750933937728405
   mem_mb:
-    value: 60.9
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 30.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 60.9
 multiaxis_parallel|back|256x224x192|1:
   min_ms:
-    value: 11.07058604247868
-    commit: d52f0636f63f338089a73ed6c3f6d84d3905c9e1
-    date: '20260926'
-    prev: 11.19089312851429
+    value: 6.180051015689969
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 11.07058604247868
   mem_mb:
-    value: 182.7
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 201.1
+    value: 150.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 182.7
 multiaxis_parallel|back|512x448x384|4:
   min_ms:
-    value: 48.882335890084505
-    commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
-    date: '20260913'
-    prev: 48.88354893773794
+    value: 35.624732030555606
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 48.882335890084505
   mem_mb:
-    value: 524.2
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 498.2
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 524.2
   speedup:
     value: 2.8746744063342837
     commit: 41fca864d38144c4cf3dd14a6c0ac04cbab8cb20
@@ -1432,15 +1432,15 @@ multiaxis_parallel|back|512x448x384|4:
     prev: 2.850846777104335
 multiaxis_parallel|back|512x448x384|2:
   min_ms:
-    value: 84.12459585815668
-    commit: 39a9eff54588607b1d79276e2f186970fa24d404
-    date: '20260905'
-    prev: 84.48755391873419
+    value: 49.446283839643
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 84.12459585815668
   mem_mb:
-    value: 735.1
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 805.0
+    value: 703.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 735.1
   speedup:
     value: 1.6664399626085673
     commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
@@ -1448,26 +1448,26 @@ multiaxis_parallel|back|512x448x384|2:
     prev: 1.6635139134521628
 multiaxis_parallel|back|512x448x384|1:
   min_ms:
-    value: 139.33995802653953
-    commit: d52f0636f63f338089a73ed6c3f6d84d3905c9e1
-    date: '20260926'
-    prev: 139.35950794257224
+    value: 79.2400969658047
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 139.33995802653953
   mem_mb:
-    value: 903.1
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 1071.4
+    value: 871.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 903.1
 multiaxis_parallel|back|513x449x385|4:
   min_ms:
-    value: 50.06649601273239
-    commit: 39a9eff54588607b1d79276e2f186970fa24d404
-    date: '20260905'
-    prev: 50.7956079673022
+    value: 33.91584916971624
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 50.06649601273239
   mem_mb:
-    value: 528.8
-    commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
-    date: '20260829'
-    prev:
+    value: 502.6
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 528.8
   speedup:
     value: 3.341082849628078
     commit: e98075b3ed8b8ec00c583ddf3debe2ad857fae54
@@ -1475,15 +1475,15 @@ multiaxis_parallel|back|513x449x385|4:
     prev: 3.276431754249216
 multiaxis_parallel|back|513x449x385|2:
   min_ms:
-    value: 86.36845997534692
-    commit: 39a9eff54588607b1d79276e2f186970fa24d404
-    date: '20260905'
-    prev: 86.90004516392946
+    value: 48.51001896895468
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 86.36845997534692
   mem_mb:
-    value: 741.0
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 811.3
+    value: 709.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 741.0
   speedup:
     value: 1.9098431645059746
     commit: 296f7381d919e070f1de5065d071e94a0a3c838f
@@ -1491,26 +1491,26 @@ multiaxis_parallel|back|513x449x385|2:
     prev: 1.8923690981896277
 multiaxis_parallel|back|513x449x385|1:
   min_ms:
-    value: 162.90998784825206
-    commit: 39a9eff54588607b1d79276e2f186970fa24d404
-    date: '20260905'
-    prev: 163.17542106844485
+    value: 80.87566285394132
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 162.90998784825206
   mem_mb:
-    value: 915.3
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 1091.6
+    value: 883.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 915.3
 multiaxis_parallel|back|1024x1008x992|4:
   min_ms:
-    value: 1128.577456343919
-    commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
-    date: '20260917'
-    prev: 1130.5512660183012
+    value: 681.2468760181218
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 1128.577456343919
   mem_mb:
-    value: 4769.9
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 5258.4
+    value: 4737.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4769.9
   speedup:
     value: 3.7194204205258514
     commit: 323bc00a79cbb7f1d506e60c22ad291e7ffd0b2d
@@ -1518,15 +1518,15 @@ multiaxis_parallel|back|1024x1008x992|4:
     prev: 3.7130543832952685
 multiaxis_parallel|back|1024x1008x992|2:
   min_ms:
-    value: 2151.8118400126696
-    commit: ebb71a1f55dada51c8dab9e4368fdbccf7c3d751
-    date: '20261015'
-    prev: 2156.2703191302717
+    value: 1168.4468272142112
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 2151.8118400126696
   mem_mb:
-    value: 7240.5
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 8481.9
+    value: 7208.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 7240.5
   speedup:
     value: 1.9467866791035942
     commit: f63b13baae6065c7dad301bf5a21c6a800ca01fd
@@ -1534,15 +1534,15 @@ multiaxis_parallel|back|1024x1008x992|2:
     prev:
 multiaxis_parallel|back|1024x1008x992|1:
   min_ms:
-    value: 4145.320109091699
-    commit: dfd0c2b7d73c9e37be4ce27632e3b652ea0aae82
-    date: '20261118'
-    prev: 4149.081232957542
+    value: 2236.1861809622496
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 4145.320109091699
   mem_mb:
-    value: 9169.4
-    commit: f27ed09feb42aca5df4a5a6faf8377804741919b
-    date: '20261012'
-    prev: 11870.5
+    value: 9137.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev: 9169.4
 denoiser|denoise|512x448x384|4:
   min_ms:
     value: 1048.3075550291687
@@ -1607,3 +1607,304 @@ denoiser|denoise|1024x1008x992|2:
     commit: dfd0c2b7d73c9e37be4ce27632e3b652ea0aae82
     date: '20261118'
     prev: 1.969517947469101
+parallel|direct_filter|2048x1008x992|4:
+  min_ms:
+    value: 70.58828603476286
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 3980.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 3.12556987170222
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|direct_filter|2048x1008x992|2:
+  min_ms:
+    value: 110.3874200489372
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 7884.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.9986753927897196
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|direct_filter|2048x1008x992|1:
+  min_ms:
+    value: 220.62862012535334
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 15696.0
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|forward|2048x1008x992|4:
+  min_ms:
+    value: 436.4010270219296
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 3978.9
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 4.101681623422504
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|forward|2048x1008x992|2:
+  min_ms:
+    value: 981.2175361439586
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 6671.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.8242418292001876
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|forward|2048x1008x992|1:
+  min_ms:
+    value: 1789.9780729785562
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 13413.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|back|2048x1008x992|4:
+  min_ms:
+    value: 417.1995469368994
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 5344.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 3.032303752727873
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|back|2048x1008x992|2:
+  min_ms:
+    value: 663.8986770994961
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 8789.8
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.9055253391076366
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|back|2048x1008x992|1:
+  min_ms:
+    value: 1265.0757518131286
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 12672.3
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|vcd_nonconst|2048x1008x992|4:
+  min_ms:
+    value: 8234.285878948867
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 9317.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 2.2925789794512763
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|vcd_nonconst|2048x1008x992|2:
+  min_ms:
+    value: 10540.58651207015
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 16802.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.7909582825636425
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+parallel|vcd_nonconst|2048x1008x992|1:
+  min_ms:
+    value: 18877.75071687065
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 32716.7
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|direct_filter|15x3584x3584|4:
+  min_ms:
+    value: 237.82080016098917
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 1410.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.2639564527529419
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|direct_filter|15x3584x3584|2:
+  min_ms:
+    value: 262.31651194393635
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 1802.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.145925327897753
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|direct_filter|15x3584x3584|1:
+  min_ms:
+    value: 300.59513496235013
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 2490.1
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|forward|15x3584x3584|4:
+  min_ms:
+    value: 399.16963898576796
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 6516.2
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 3.3435943582908942
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|forward|15x3584x3584|2:
+  min_ms:
+    value: 770.9815248381346
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 11325.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.7311197608710986
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|forward|15x3584x3584|1:
+  min_ms:
+    value: 1334.6613529138267
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 32232.4
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|back|15x3584x3584|4:
+  min_ms:
+    value: 1147.5900660734624
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 27653.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.2893522161915645
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|back|15x3584x3584|2:
+  min_ms:
+    value: 1452.9928730335087
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 39609.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  speedup:
+    value: 1.0183448401106638
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+translation|back|15x3584x3584|1:
+  min_ms:
+    value: 1479.6477949712425
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
+  mem_mb:
+    value: 47792.5
+    commit: 2cce2e086bafb1918e243dd828f6d99c09fd1aaf
+    date: '20270101'
+    prev:
